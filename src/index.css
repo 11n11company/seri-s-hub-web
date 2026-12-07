@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cobalt: #2455D6;
+    --deep-blue: #1743B5;
+    --cream: #FFF0DA;
+    --off-white: #FAF8F3;
+    --chocolate: #29170F;
+    --white: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Manrope', sans-serif;
+    background-color: #FAF8F3;
+    color: #29170F;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Six Caps', 'Bebas Neue', 'Anton', sans-serif;
+  letter-spacing: 0.015em;
+  line-height: 0.84;
+}
+
+.font-condensed {
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+}
+
+.font-anton {
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  line-height: 0.92;
+}
+
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #2455D6;
+}
