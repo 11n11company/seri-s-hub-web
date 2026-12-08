@@ -244,3 +244,30 @@ export const CUSTOM_OCCASIONS = [
     detail: 'Designed for graduations, engagements, and family feasts—baked fresh to order.',
   },
 ];
+
+export const TESTIMONIALS = [
+  {
+    id: 1,
+    quote:
+      "The Belgian Dark Fudge Cake is pure theatre. Rich without ever feeling heavy—every guest at our dinner asked where it came from.",
+    author: 'Amira Rahman',
+    role: 'Creative Director',
+    item: 'Belgian Dark Fudge Cake',
+  },
+  {
+    id: 2,
+    quote:
+      "Seri's Hub turned our anniversary cake into the centerpiece of the entire evening. The ganache drip and ivory buttercream were unforgettable.",
+    author: 'Daniel & Maya Lin',
+    role: 'Custom Celebration Clients',
+    item: 'Ivory & Ganache Tier Cake',
+  },
+  {
+    id: 3,
+    quote:
+      "Those scalloped chocolate-filled butter cookies ruined every other bakery cookie for me. Crisp, buttery, and deeply chocolaty.",
+    author: 'Nadia Karim',
+    role: 'Food Stylist',
+    item: 'Scalloped Ganache Cookie',
+  },
+];
