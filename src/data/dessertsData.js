@@ -78,7 +78,7 @@ export const MENU_ITEMS = [
     description:
       'Savoiardi ladyfingers soaked in freshly pulled Arabica espresso, layered with whipped mascarpone and cocoa.',
     ingredients: 'Mascarpone cheese, freshly brewed espresso, ladyfingers, Dutch cocoa',
-    image: '/images/pastry-assortment.jpg',
+    image: '/images/tiramisu-classic.jpg',
     bg: '#EFE0D2',
   },
   {
@@ -91,7 +91,7 @@ export const MENU_ITEMS = [
     description:
       'Velvety dark-chocolate mascarpone mousse layered over coffee-kissed sponge and cocoa nibs.',
     ingredients: 'Mascarpone, 70% dark chocolate, Arabica roast, toasted cacao nibs',
-    image: '/images/chocolate-fudge-cake.jpg',
+    image: '/images/tiramisu-chocolate.jpg',
     bg: '#FFC69F',
   },
   {
@@ -132,7 +132,7 @@ export const MENU_ITEMS = [
     description:
       'Double-shot Malabar Arabica espresso poured over chilled milk and house condensed cream.',
     ingredients: 'Single-estate Arabica espresso, chilled milk, condensed sweet cream',
-    image: '/images/choco-drip-cookie.jpg',
+    image: '/images/spanish-iced-latte.jpg',
     bg: '#EFE0D2',
   },
   {
@@ -145,7 +145,7 @@ export const MENU_ITEMS = [
     description:
       'Rich espresso folded into melted 70% Belgian dark chocolate and steamed velvety milk.',
     ingredients: 'Double espresso, 70% dark chocolate ganache, steamed micro-foam',
-    image: '/images/wafer-pastry.jpg',
+    image: '/images/belgian-dark-mocha.jpg',
     bg: '#FFC69F',
   },
   {
@@ -158,9 +158,8 @@ export const MENU_ITEMS = [
     description:
       'Assam loose-leaf black tea simmered with crushed green cardamom, ginger, and cinnamon.',
     ingredients: 'Assam CTC & whole leaf, green cardamom, fresh ginger, Ceylon cinnamon',
-    image: '/images/wafer-pastry.png',
+    image: '/images/masala-spiced-chai.jpg',
     bg: '#EFE0D2',
-    isCutout: true,
   },
   {
     id: 'peach-rose-iced-tea',
@@ -172,7 +171,7 @@ export const MENU_ITEMS = [
     description:
       'Cold-brewed botanical hibiscus and Nilgiri tea infused with ripe peach nectar.',
     ingredients: 'Nilgiri black tea, hibiscus petals, peach puree, raw cane syrup',
-    image: '/images/pastry-assortment.jpg',
+    image: '/images/peach-iced-tea.jpg',
     bg: '#FFC69F',
   },
 ];
