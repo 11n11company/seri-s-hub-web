@@ -7,19 +7,19 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="w-full bg-[#6A2810] text-[#EFE0D2] border-t border-[#C9AE49]/20 py-16 sm:py-20"
+      className="w-full bg-[#FAF6F0] text-[#310300] border-t border-[#310300]/15 py-16 sm:py-20"
     >
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#EFE0D2]/20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#310300]/15">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-[#C9AE49]">
+            <span className="text-[11px] uppercase tracking-[0.25em] font-bold text-[#A95329]">
               Sweet Words
             </span>
-            <h2 className="mt-2 font-editorial text-7xl sm:text-8xl lg:text-[104px] uppercase leading-[0.82] text-[#FFC69F]">
+            <h2 className="mt-2 font-editorial text-7xl sm:text-8xl lg:text-[104px] uppercase leading-[0.82] text-[#310300]">
               CUSTOMER TESTIMONIALS
             </h2>
           </div>
-          <p className="text-sm text-[#EFE0D2]/80 max-w-xs">
+          <p className="text-sm text-[#6A2810] max-w-xs">
             Notes from hosts, food stylists, and dessert devotees who celebrate with Seri&apos;s Hub.
           </p>
         </div>
@@ -32,10 +32,10 @@ export default function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`p-8 flex flex-col justify-between ${
+              className={`p-8 flex flex-col justify-between border ${
                 idx === 1
-                  ? 'bg-[#FFC69F] text-[#310300]'
-                  : 'bg-[#310300] text-[#EFE0D2] border border-[#C9AE49]/20'
+                  ? 'bg-[#310300] text-[#EFE0D2] border-[#310300]'
+                  : 'bg-white text-[#310300] border-[#310300]/15'
               }`}
             >
               <div>
@@ -45,8 +45,8 @@ export default function TestimonialsSection() {
                       key={i}
                       className={`w-4 h-4 ${
                         idx === 1
-                          ? 'fill-[#FF2309] text-[#FF2309]'
-                          : 'fill-[#C9AE49] text-[#C9AE49]'
+                          ? 'fill-[#C9AE49] text-[#C9AE49]'
+                          : 'fill-[#A95329] text-[#A95329]'
                       }`}
                     />
                   ))}

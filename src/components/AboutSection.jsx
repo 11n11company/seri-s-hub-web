@@ -49,7 +49,7 @@ export default function AboutSection() {
           <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
             <div>
               <span className="text-[11px] uppercase tracking-[0.26em] font-bold text-[#A95329]">
-                06 / About Seri&apos;s Hub
+                About Seri&apos;s Hub
               </span>
               <h2 className="mt-2 font-editorial text-7xl sm:text-8xl lg:text-[104px] uppercase text-[#310300] leading-[0.82]">
                 A JOURNEY OF PASSION &amp; HOMEMADE GOODNESS
@@ -97,7 +97,7 @@ export default function AboutSection() {
         </div>
 
         {/* Timeline Chapters */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#310300]/15 bg-[#FFC69F]/45">
+        <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#310300]/15 bg-[#FAF6F0]">
           {STORY_CHAPTERS.map((ch, idx) => (
             <motion.article
               key={ch.year}
