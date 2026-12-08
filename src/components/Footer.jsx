@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, ArrowRight, Check, MapPin, Phone, Clock } from 'lucide-react';
-import { FacebookIcon, TwitterIcon, InstagramIcon } from './SocialIcons';
+import { InstagramIcon } from './SocialIcons';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -48,20 +48,13 @@ export default function Footer() {
             </div>
 
             <div className="mt-6 flex items-center gap-3">
-              {[
-                { icon: InstagramIcon, label: 'Instagram' },
-                { icon: FacebookIcon, label: 'Facebook' },
-                { icon: TwitterIcon, label: 'Twitter' },
-              ].map(({ icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href="#home"
-                  aria-label={label}
-                  className="w-9 h-9 border border-[#EFE0D2]/25 flex items-center justify-center hover:bg-[#FF2309] hover:border-[#FF2309] hover:text-white transition-colors"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+              <a
+                href="#home"
+                aria-label="Instagram"
+                className="w-9 h-9 border border-[#EFE0D2]/25 flex items-center justify-center hover:bg-[#FF2309] hover:border-[#FF2309] hover:text-white transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
