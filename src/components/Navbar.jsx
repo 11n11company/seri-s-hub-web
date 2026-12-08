@@ -29,8 +29,8 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
         }
       >
         {/* Left: Original Seri's Hub Logo + Wordmark */}
-        <a href="#home" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
+        <a href="#home" className="flex items-center gap-3.5 shrink-0 group">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full p-1 flex items-center justify-center overflow-hidden shadow-sm">
             <img
               src="/images/seris-logo.png"
               alt="Seri's Hub Logo"
@@ -39,14 +39,14 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
           </div>
           <div className="leading-none">
             <span
-              className={`font-bold tracking-tight text-lg sm:text-xl block ${
+              className={`font-bold tracking-tight text-xl sm:text-2xl block ${
                 isHero ? 'text-white' : 'text-[#EFE0D2]'
               }`}
             >
               Seri&apos;s Hub
             </span>
             <span
-              className={`text-[9px] uppercase tracking-[0.22em] font-semibold block mt-0.5 ${
+              className={`text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold block mt-1 ${
                 isHero ? 'text-[#310300]/80' : 'text-[#FFC69F]/80'
               }`}
             >
