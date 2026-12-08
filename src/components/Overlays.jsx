@@ -30,7 +30,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cakes, brownies, cookies, cupcakes, pastries..."
+            placeholder="Search cakes, brownies, tiramisu, cookies, coffee, tea..."
             className="flex-1 bg-transparent text-white placeholder:text-[#EFE0D2]/55 text-sm focus:outline-none"
           />
           <button

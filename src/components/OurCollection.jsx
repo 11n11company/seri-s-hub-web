@@ -21,10 +21,10 @@ export default function OurCollection({ onSelectProduct }) {
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-8 pb-10 border-b-2 border-[#310300]">
           <div>
             <span className="text-[11px] uppercase tracking-[0.26em] font-bold text-[#6A2810]">
-              02 / Patisserie Catalogue
+              SERIS.HUB
             </span>
             <h2 className="mt-2 font-editorial uppercase text-7xl sm:text-8xl lg:text-[112px] text-[#310300] leading-[0.82]">
-              OUR COLLECTION
+              OUR MENU
             </h2>
           </div>
 
