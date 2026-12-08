@@ -46,16 +46,16 @@ export default function HeroSection({ onOpenSearch, onOpenCart, cartCount }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="#featured"
+              href="#collection"
               className="px-8 py-3.5 rounded-full bg-[#310300] text-[#EFE0D2] text-sm font-semibold hover:bg-[#6A2810] transition-colors shadow-md"
             >
               Order Now
             </a>
             <a
-              href="#collection"
+              href="#about"
               className="px-8 py-3.5 rounded-full border border-[#310300] text-[#310300] text-sm font-semibold hover:bg-[#310300] hover:text-[#EFE0D2] transition-colors"
             >
-              See Menu
+              Our Story
             </a>
           </div>
         </motion.div>

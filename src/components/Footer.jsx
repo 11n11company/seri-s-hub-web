@@ -74,12 +74,10 @@ export default function Footer() {
               <ul className="space-y-2.5 text-sm">
                 {[
                   { label: 'Home', href: '#home' },
-                  { label: 'Featured', href: '#featured' },
                   { label: 'Our Collection', href: '#collection' },
-                  { label: 'Signature Cakes', href: '#cakes' },
-                  { label: 'Bestsellers', href: '#bestsellers' },
-                  { label: 'Custom Orders', href: '#custom-orders' },
                   { label: 'About Us', href: '#about' },
+                  { label: 'Testimonials', href: '#testimonials' },
+                  { label: 'Contact', href: '#contact' },
                 ].map((link) => (
                   <li key={link.label}>
                     <a

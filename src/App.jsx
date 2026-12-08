@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import HeroSection from './components/HeroSection';
-import FeaturedProducts from './components/FeaturedProducts';
-import SignatureDesserts from './components/SignatureDesserts';
 import OurCollection from './components/OurCollection';
-import BrowniesCookies from './components/BrowniesCookies';
-import SignatureCakes from './components/SignatureCakes';
-import Bestsellers from './components/Bestsellers';
-import CustomOrders from './components/CustomOrders';
 import AboutSection from './components/AboutSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
@@ -75,56 +69,26 @@ export default function App() {
         </div>
       )}
 
-      {/* 1. Locked Hero Section (Reference 1: CrumbleMagic-style) */}
+      {/* 1. Locked Hero Section */}
       <HeroSection
         onOpenSearch={() => setSearchOpen(true)}
         onOpenCart={() => setCartOpen(true)}
         cartCount={cartCount}
       />
 
-      {/* 2. Featured Products */}
-      <FeaturedProducts
-        onAddToCart={handleAddToCart}
-        onSelectProduct={setSelectedProduct}
-      />
-
-      {/* 3. Signature Desserts (Restored from previous version) */}
-      <SignatureDesserts
-        onAddToCart={handleAddToCart}
-        onSelectProduct={setSelectedProduct}
-      />
-
-      {/* 4. Our Collection (All 6 Categories + INR Pricing + Add to Cart) */}
+      {/* 2. Our Collection */}
       <OurCollection
         onAddToCart={handleAddToCart}
         onSelectProduct={setSelectedProduct}
       />
 
-      {/* 5. Brownies & Cream Cookies (Restored from previous version) */}
-      <BrowniesCookies
-        onAddToCart={handleAddToCart}
-        onSelectProduct={setSelectedProduct}
-      />
-
-      {/* 6. Signature Cakes ("Made to Celebrate Every Moment.") */}
-      <SignatureCakes onAddToCart={handleAddToCart} />
-
-      {/* 7. Bestsellers */}
-      <Bestsellers
-        onAddToCart={handleAddToCart}
-        onSelectProduct={setSelectedProduct}
-      />
-
-      {/* 8. Custom Orders (Birthday, Anniversary, Wedding, Celebration + Form) */}
-      <CustomOrders />
-
-      {/* 9. About Seri's Hub */}
+      {/* 3. About Seri's Hub */}
       <AboutSection />
 
-      {/* 10. Customer Testimonials (Restored from previous version) */}
+      {/* 4. Customer Testimonials */}
       <TestimonialsSection />
 
-      {/* 11. Contact & Footer */}
+      {/* 5. Contact & Footer */}
       <Footer />
 
       {/* Interactive Overlays */}

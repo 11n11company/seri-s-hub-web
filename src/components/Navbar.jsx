@@ -4,9 +4,8 @@ import { Search, ShoppingBag, Menu, X } from 'lucide-react';
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Menu', href: '#collection' },
-  { label: 'Cakes', href: '#cakes' },
-  { label: 'Custom', href: '#custom-orders' },
   { label: 'About', href: '#about' },
+  { label: 'Reviews', href: '#testimonials' },
   { label: 'Contact', href: '#contact' },
 ];
 
