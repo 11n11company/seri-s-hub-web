@@ -2,19 +2,21 @@
 
 @layer base {
   :root {
-    --cobalt: #2455D6;
-    --deep-blue: #1743B5;
-    --cream: #FFF0DA;
-    --off-white: #FAF8F3;
-    --chocolate: #29170F;
-    --white: #FFFFFF;
+    --peach: #FFC69F;
+    --red-orange: #FF2309;
+    --deep-chocolate: #310300;
+    --brown: #6A2810;
+    --warm-brown: #A95329;
+    --cream: #EFE0D2;
+    --muted-gold: #C9AE49;
+    --caramel: #C89F72;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', 'Manrope', sans-serif;
-    background-color: #FAF8F3;
-    color: #29170F;
+    font-family: 'Manrope', 'Inter', sans-serif;
+    background-color: #EFE0D2;
+    color: #310300;
   }
 
   html,
@@ -41,6 +43,10 @@
   line-height: 0.92;
 }
 
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
 .writing-vertical-rl {
   writing-mode: vertical-rl;
 }
@@ -50,8 +56,11 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF8F3;
+  background: #EFE0D2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2455D6;
+  background: #6A2810;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #310300;
 }
