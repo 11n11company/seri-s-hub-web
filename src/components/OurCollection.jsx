@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Plus, Eye } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import { COLLECTION_CATEGORIES, MENU_ITEMS, formatINR } from '../data/dessertsData';
 
-export default function OurCollection({ onAddToCart, onSelectProduct }) {
+export default function OurCollection({ onSelectProduct }) {
   const [activeCategory, setActiveCategory] = useState('All');
 
   const filtered =
@@ -137,7 +137,7 @@ export default function OurCollection({ onAddToCart, onSelectProduct }) {
                   </div>
                 </div>
 
-                {/* Price in INR & Add to Cart */}
+                {/* Price in INR & View Details */}
                 <div
                   className={`px-6 sm:px-7 py-4 border-t flex items-center justify-between gap-4 ${
                     isDark ? 'border-[#EFE0D2]/15' : 'border-[#310300]/15'
@@ -149,15 +149,15 @@ export default function OurCollection({ onAddToCart, onSelectProduct }) {
 
                   <button
                     type="button"
-                    onClick={() => onAddToCart(item)}
+                    onClick={() => onSelectProduct(item)}
                     className={`px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       isDark
                         ? 'bg-[#FFC69F] text-[#310300] hover:bg-[#FF2309] hover:text-white'
                         : 'bg-[#310300] text-[#EFE0D2] hover:bg-[#FF2309] hover:text-white'
                     }`}
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    Add to Cart
+                    <Eye className="w-3.5 h-3.5" />
+                    Details
                   </button>
                 </div>
               </motion.article>

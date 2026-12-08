@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, ShoppingBag, Menu, X } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -9,12 +9,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({
-  onOpenSearch,
-  onOpenCart,
-  cartCount = 0,
-  variant = 'hero',
-}) {
+export default function Navbar({ onOpenSearch, variant = 'hero' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isHero = variant === 'hero';
 
@@ -79,7 +74,7 @@ export default function Navbar({
           ))}
         </nav>
 
-        {/* Right: Search, Cart & Mobile Toggle */}
+        {/* Right: Search & Mobile Toggle */}
         <div className="flex items-center gap-3 sm:gap-4">
           <button
             type="button"
@@ -92,24 +87,6 @@ export default function Navbar({
             }`}
           >
             <Search className="w-5 h-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenCart}
-            aria-label="Open cart"
-            className={`relative p-1.5 transition-colors cursor-pointer ${
-              isHero
-                ? 'text-[#310300] lg:text-[#EFE0D2] hover:text-[#FFC69F]'
-                : 'text-[#EFE0D2] hover:text-[#FFC69F]'
-            }`}
-          >
-            <ShoppingBag className="w-5 h-5" />
-            {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF2309] text-white text-[10px] font-bold flex items-center justify-center leading-none">
-                {cartCount}
-              </span>
-            )}
           </button>
 
           <button

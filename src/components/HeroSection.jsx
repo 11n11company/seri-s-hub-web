@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Navbar from './Navbar';
 
-export default function HeroSection({ onOpenSearch, onOpenCart, cartCount }) {
+export default function HeroSection({ onOpenSearch }) {
   return (
     <section
       id="home"
@@ -15,12 +15,7 @@ export default function HeroSection({ onOpenSearch, onOpenCart, cartCount }) {
       />
 
       {/* Top Navigation */}
-      <Navbar
-        variant="hero"
-        onOpenSearch={onOpenSearch}
-        onOpenCart={onOpenCart}
-        cartCount={cartCount}
-      />
+      <Navbar variant="hero" onOpenSearch={onOpenSearch} />
 
       {/* Main Split-Screen Content */}
       <div className="relative z-10 max-w-[1600px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 items-center px-5 sm:px-8 lg:px-12 py-8 lg:py-0">
@@ -49,7 +44,7 @@ export default function HeroSection({ onOpenSearch, onOpenCart, cartCount }) {
               href="#collection"
               className="px-8 py-3.5 rounded-full bg-[#310300] text-[#EFE0D2] text-sm font-semibold hover:bg-[#6A2810] transition-colors shadow-md"
             >
-              Order Now
+              Explore Menu
             </a>
             <a
               href="#about"

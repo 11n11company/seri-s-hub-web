@@ -5,17 +5,11 @@ import AboutSection from './components/AboutSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import {
-  SearchModal,
-  ProductDetailModal,
-  CartDrawer,
-} from './components/Overlays';
+import { SearchModal, ProductDetailModal } from './components/Overlays';
 
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [cartItems, setCartItems] = useState([]);
   const [showStickyNav, setShowStickyNav] = useState(false);
 
   useEffect(() => {
@@ -26,35 +20,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
-
-  const handleAddToCart = (product, qty = 1) => {
-    setCartItems((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + qty } : item
-        );
-      }
-      return [...prev, { ...product, qty }];
-    });
-    setCartOpen(true);
-  };
-
-  const handleUpdateQty = (id, newQty) => {
-    if (newQty <= 0) {
-      setCartItems((prev) => prev.filter((item) => item.id !== id));
-      return;
-    }
-    setCartItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, qty: newQty } : item))
-    );
-  };
-
-  const handleRemoveItem = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
-  };
-
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#EFE0D2] text-[#310300]">
       {/* Sticky Scrolled Navigation */}
@@ -63,24 +28,15 @@ export default function App() {
           <Navbar
             variant="sticky"
             onOpenSearch={() => setSearchOpen(true)}
-            onOpenCart={() => setCartOpen(true)}
-            cartCount={cartCount}
           />
         </div>
       )}
 
       {/* 1. Locked Hero Section */}
-      <HeroSection
-        onOpenSearch={() => setSearchOpen(true)}
-        onOpenCart={() => setCartOpen(true)}
-        cartCount={cartCount}
-      />
+      <HeroSection onOpenSearch={() => setSearchOpen(true)} />
 
-      {/* 2. Our Collection */}
-      <OurCollection
-        onAddToCart={handleAddToCart}
-        onSelectProduct={setSelectedProduct}
-      />
+      {/* 2. Our Collection (Browse & Check Prices) */}
+      <OurCollection onSelectProduct={setSelectedProduct} />
 
       {/* 3. About Seri's Hub */}
       <AboutSection />
@@ -96,23 +52,12 @@ export default function App() {
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectProduct={setSelectedProduct}
-        onAddToCart={handleAddToCart}
       />
 
       <ProductDetailModal
         key={selectedProduct?.id || 'empty'}
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
-        onAddToCart={handleAddToCart}
-      />
-
-      <CartDrawer
-        isOpen={cartOpen}
-        onClose={() => setCartOpen(false)}
-        items={cartItems}
-        onUpdateQty={handleUpdateQty}
-        onRemove={handleRemoveItem}
-        onClearCart={() => setCartItems([])}
       />
     </div>
   );
