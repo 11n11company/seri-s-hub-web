@@ -14,7 +14,7 @@ export default function OurCollection({ onSelectProduct }) {
   return (
     <section
       id="collection"
-      className="w-full bg-[#FFC69F] text-[#310300] border-t border-[#310300]/15"
+      className="w-full bg-[#FAF6F0] text-[#310300] border-t border-[#310300]/15"
     >
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
         {/* Editorial Header & 6 Category Tabs */}
@@ -38,8 +38,8 @@ export default function OurCollection({ onSelectProduct }) {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-bold border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#310300] text-[#EFE0D2] border-[#310300]'
-                      : 'bg-[#EFE0D2] text-[#310300] border-[#310300]/20 hover:border-[#FF2309] hover:text-[#FF2309]'
+                      ? 'bg-[#310300] text-[#FAF6F0] border-[#310300]'
+                      : 'bg-white text-[#310300] border-[#310300]/20 hover:border-[#FF2309] hover:text-[#FF2309]'
                   }`}
                 >
                   {cat}
@@ -56,10 +56,10 @@ export default function OurCollection({ onSelectProduct }) {
             const pattern = idx % 5;
             const spanClass =
               pattern === 0
-                ? 'md:col-span-7 bg-[#EFE0D2]'
+                ? 'md:col-span-7 bg-white'
                 : pattern === 1
                 ? 'md:col-span-5 bg-[#6A2810] text-[#EFE0D2]'
-                : 'md:col-span-4 bg-[#EFE0D2]';
+                : 'md:col-span-4 bg-white';
 
             const isDark = pattern === 1;
 
