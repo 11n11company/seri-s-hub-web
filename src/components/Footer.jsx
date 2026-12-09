@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-white rounded-full p-0.5 flex items-center justify-center shrink-0">
+                <div className="w-16 h-16 bg-white rounded-full p-1 flex items-center justify-center shrink-0 overflow-hidden">
                   <img
                     src="/images/seris-logo.png"
                     alt="Seri's Hub Original Logo"
