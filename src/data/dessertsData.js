@@ -22,12 +22,10 @@ export const MENU_ITEMS = [
     category: 'Cakes',
     price: 1450,
     weight: '1 kg',
-    tag: 'Signature',
     description:
       'Three layers of moist single-origin cocoa sponge drenched in warm 70% dark chocolate ganache.',
     ingredients: '70% Belgian dark chocolate, cultured butter, organic cocoa, Madagascar vanilla',
     image: '/images/chocolate-fudge-cake.webp',
-    bg: '#EFE0D2',
   },
   {
     id: 'ivory-ganache-celebration',
@@ -35,12 +33,10 @@ export const MENU_ITEMS = [
     category: 'Cakes',
     price: 3200,
     weight: '2.5 kg',
-    tag: 'Celebration',
     description:
       'Two-tier Swiss meringue buttercream cake crowned with a dramatic dark chocolate drip.',
     ingredients: 'Swiss meringue buttercream, Belgian chocolate ganache, vanilla bean sponge',
     image: '/images/celebration-cake.webp',
-    bg: '#EFE0D2',
   },
   {
     id: 'sea-salt-brownie-stack',
@@ -48,12 +44,10 @@ export const MENU_ITEMS = [
     category: 'Brownies',
     price: 620,
     weight: 'Box of 6',
-    tag: 'Bestseller',
     description:
       'Dense, crackle-top dark chocolate brownies finished with Maldon sea salt flakes and espresso.',
     ingredients: 'Dark couverture chocolate, Arabica espresso, brown butter, Maldon sea salt',
     image: '/images/brownie-stack.webp',
-    bg: '#FFC69F',
   },
   {
     id: 'hazelnut-praline-brownie',
@@ -61,12 +55,10 @@ export const MENU_ITEMS = [
     category: 'Brownies',
     price: 680,
     weight: 'Box of 6',
-    tag: 'Small Batch',
     description:
       'Piedmont hazelnut praline swirled into our signature 70% dark chocolate brownie batter.',
     ingredients: 'Roasted hazelnuts, 70% dark chocolate, caramelized sugar, cultured butter',
     image: '/images/brownie-stack.webp',
-    bg: '#EFE0D2',
   },
   {
     id: 'classic-espresso-tiramisu',
@@ -74,12 +66,10 @@ export const MENU_ITEMS = [
     category: 'Tiramisu',
     price: 450,
     weight: '250 g Tub',
-    tag: 'House Favorite',
     description:
       'Savoiardi ladyfingers soaked in freshly pulled Arabica espresso, layered with whipped mascarpone and cocoa.',
     ingredients: 'Mascarpone cheese, freshly brewed espresso, ladyfingers, Dutch cocoa',
     image: '/images/tiramisu-classic.webp',
-    bg: '#EFE0D2',
   },
   {
     id: 'belgian-mocha-tiramisu',
@@ -87,12 +77,10 @@ export const MENU_ITEMS = [
     category: 'Tiramisu',
     price: 520,
     weight: '250 g Tub',
-    tag: 'Chef Special',
     description:
       'Velvety dark-chocolate mascarpone mousse layered over coffee-kissed sponge and cocoa nibs.',
     ingredients: 'Mascarpone, 70% dark chocolate, Arabica roast, toasted cacao nibs',
     image: '/images/tiramisu-chocolate.webp',
-    bg: '#FFC69F',
   },
   {
     id: 'scalloped-ganache-cookie',
@@ -100,12 +88,10 @@ export const MENU_ITEMS = [
     category: 'Cookies',
     price: 480,
     weight: 'Box of 4',
-    tag: 'Hero Pick',
     description:
       'Crisp French butter shortbread cookies cradling thick, slow-dripping dark chocolate fudge.',
     ingredients: 'French cultured butter, dark chocolate praline, sea salt, stone-milled flour',
     image: '/images/hero-dessert.webp',
-    bg: '#310300',
     isCutout: true,
   },
   {
@@ -114,12 +100,10 @@ export const MENU_ITEMS = [
     category: 'Cookies',
     price: 540,
     weight: 'Box of 4',
-    tag: 'Bestseller',
     description:
       'Dark cocoa-enrobed sablé cookie bursting with whipped Madagascar vanilla bean cream.',
     ingredients: 'Dutch-processed cocoa, vanilla bean mascarpone, roasted cacao nibs',
     image: '/images/choco-drip-cookie.webp',
-    bg: '#EFE0D2',
     isCutout: true,
   },
   {
@@ -128,12 +112,10 @@ export const MENU_ITEMS = [
     category: 'Coffee',
     price: 240,
     weight: '300 ml',
-    tag: 'Barista Pick',
     description:
       'Double-shot Malabar Arabica espresso poured over chilled milk and house condensed cream.',
     ingredients: 'Single-estate Arabica espresso, chilled milk, condensed sweet cream',
     image: '/images/spanish-iced-latte.webp',
-    bg: '#EFE0D2',
   },
   {
     id: 'dark-mocha-pour',
@@ -141,12 +123,10 @@ export const MENU_ITEMS = [
     category: 'Coffee',
     price: 260,
     weight: '250 ml',
-    tag: 'Hot / Iced',
     description:
       'Rich espresso folded into melted 70% Belgian dark chocolate and steamed velvety milk.',
     ingredients: 'Double espresso, 70% dark chocolate ganache, steamed micro-foam',
     image: '/images/belgian-dark-mocha.webp',
-    bg: '#FFC69F',
   },
   {
     id: 'masala-spiced-chai',
@@ -154,12 +134,10 @@ export const MENU_ITEMS = [
     category: 'Tea',
     price: 160,
     weight: '220 ml',
-    tag: 'Fresh Brewed',
     description:
       'Assam loose-leaf black tea simmered with crushed green cardamom, ginger, and cinnamon.',
     ingredients: 'Assam CTC & whole leaf, green cardamom, fresh ginger, Ceylon cinnamon',
     image: '/images/masala-spiced-chai.webp',
-    bg: '#EFE0D2',
   },
   {
     id: 'peach-rose-iced-tea',
@@ -167,12 +145,10 @@ export const MENU_ITEMS = [
     category: 'Tea',
     price: 210,
     weight: '350 ml',
-    tag: 'Refreshing',
     description:
       'Cold-brewed botanical hibiscus and Nilgiri tea infused with ripe peach nectar.',
     ingredients: 'Nilgiri black tea, hibiscus petals, peach puree, raw cane syrup',
     image: '/images/peach-iced-tea.webp',
-    bg: '#FFC69F',
   },
 ];
 
