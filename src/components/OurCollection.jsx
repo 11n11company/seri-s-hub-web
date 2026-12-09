@@ -89,14 +89,16 @@ export default function OurCollection({ onSelectProduct }) {
               />
 
               {/* Circular "Made with Love" Yellow Stamp */}
-              <div
+              <motion.div
                 aria-hidden="true"
+                animate={{ rotate: [0, 8, 0, -8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                 className="hidden sm:flex absolute top-4 left-4 w-16 h-16 rounded-full bg-white border-2 border-[#3B170B] items-center justify-center shadow-xs"
               >
                 <div className="w-10 h-10 rounded-full bg-[#FDDD22] flex items-center justify-center">
                   <Heart className="w-4 h-4 text-[#3B170B] fill-[#3B170B]" />
                 </div>
-              </div>
+              </motion.div>
 
               <span className="absolute bottom-4 right-4 bg-[#FF6B1A] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
                 {featured.tag} • {featured.weight}
@@ -166,9 +168,10 @@ export default function OurCollection({ onSelectProduct }) {
                 layout
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.35, delay: (idx % 3) * 0.05 }}
-                className="bg-white rounded-[28px] border border-[#3B170B]/10 shadow-xs p-5 flex flex-col justify-between group hover:shadow-md transition-shadow"
+                className="bg-white rounded-[28px] border border-[#3B170B]/10 shadow-xs p-5 flex flex-col justify-between group hover:shadow-lg transition-shadow"
               >
                 <div>
                   <button
