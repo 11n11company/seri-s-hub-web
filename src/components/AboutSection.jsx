@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Award, Flame, HeartHandshake } from 'lucide-react';
 
 const STORY_CHAPTERS = [
   {
@@ -27,14 +28,20 @@ const STORY_CHAPTERS = [
 
 const PHILOSOPHY = [
   {
+    icon: Award,
+    step: '01',
     title: 'Single-Origin Chocolate & Real Butter',
     detail: '70% Belgian dark couverture, Madagascar vanilla bean, and cultured butter—never compound substitutes.',
   },
   {
+    icon: Flame,
+    step: '02',
     title: 'Baked Fresh Every Morning',
     detail: 'Small-batch sponges, crackle-top brownies, and sablé cookies pulled warm from our ovens daily.',
   },
   {
+    icon: HeartHandshake,
+    step: '03',
     title: 'Homemade Care & Honest Value',
     detail: 'Crafted to turn everyday cravings and milestone celebrations into memories worth sharing.',
   },
@@ -163,18 +170,45 @@ export default function AboutSection() {
         </div>
 
         {/* Ingredients & Philosophy Strip */}
-        <div className="bg-[#3B170B] text-[#F7EFE4] rounded-[28px] sm:rounded-[36px] p-8 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {PHILOSOPHY.map((item) => (
-            <div key={item.title} className="space-y-3">
-              <span className="inline-block w-10 h-1.5 rounded-full bg-[#FDDD22]" />
-              <h4 className="font-display-round font-bold text-xl sm:text-2xl text-white leading-snug">
-                {item.title}
-              </h4>
-              <p className="text-sm text-[#F7EFE4]/80 leading-relaxed">
-                {item.detail}
-              </p>
-            </div>
-          ))}
+        <div className="relative bg-[#3B170B] text-[#F7EFE4] rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 lg:p-12 overflow-hidden">
+          {/* Subtle Warm Radial Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-15"
+            style={{
+              background: 'radial-gradient(circle, #FDDD22 0%, rgba(59,23,11,0) 70%)',
+            }}
+          />
+
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {PHILOSOPHY.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-[#4B2011]/85 border border-[#F7EFE4]/10 rounded-[24px] p-6 sm:p-7 flex flex-col justify-between hover:border-[#FDDD22]/50 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-11 h-11 rounded-2xl bg-[#FDDD22] text-[#3B170B] flex items-center justify-center shadow-xs">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="font-chunky text-2xl text-[#FDDD22]/40">
+                        {item.step}
+                      </span>
+                    </div>
+
+                    <h4 className="font-display-round font-bold text-xl sm:text-2xl text-white leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2.5 text-sm text-[#F7EFE4]/80 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
