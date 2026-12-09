@@ -10,18 +10,13 @@ export default function TestimonialsSection() {
       className="w-full bg-[#F7EFE4] text-[#3B170B] py-12 sm:py-16 lg:py-20"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
-          <div>
-            <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
-              Sweet Words
-            </span>
-            <h2 className="mt-3 font-chunky text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-[#3B170B]">
-              CUSTOMER TESTIMONIALS
-            </h2>
-          </div>
-          <p className="text-sm text-[#6A331C] max-w-xs font-medium">
-            Notes from hosts, food stylists, and dessert devotees who celebrate with Seri&apos;s Hub.
-          </p>
+        <div className="pb-8">
+          <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
+            Sweet Words
+          </span>
+          <h2 className="mt-3 font-chunky text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-[#3B170B]">
+            CUSTOMER TESTIMONIALS
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
