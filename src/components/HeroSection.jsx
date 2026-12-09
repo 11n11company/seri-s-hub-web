@@ -109,9 +109,9 @@ export default function HeroSection({ onOpenSearch }) {
 
                 {/* Pop-Out Dessert Photography (extending above & below the yellow shape) */}
                 <img
-                  src="/images/hero-dessert.webp"
-                  alt="Seri's Hub Signature Chocolate-Filled Butter Cookie"
-                  className="relative z-10 h-[270px] sm:h-[340px] lg:h-[360px] w-auto object-contain -mt-6 drop-shadow-[0_24px_30px_rgba(59,23,11,0.35)]"
+                  src="/images/choco-chip-cookies-hero.webp"
+                  alt="Seri's Hub Chunky Chocolate Chip Cookies"
+                  className="relative z-10 h-[260px] sm:h-[320px] lg:h-[340px] w-auto object-contain -mt-6 drop-shadow-[0_22px_28px_rgba(59,23,11,0.3)]"
                 />
 
                 {/* Playful Spark Lines */}
