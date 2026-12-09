@@ -1,16 +1,39 @@
-# React + Vite
+# Seri's Hub — Desserts and Cakes
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web showcase for **Seri's Hub**, a handcrafted dessert and cake house in Kottakkal, Kerala.
 
-Currently, two official plugins are available:
+## Tech Stack
+- **React 19** + **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Framer Motion**
+- **Lucide React**
+- **Oxlint**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Structure
+```text
+public/
+  images/               # High-clarity WebP product photos & Seri's Hub logo
+src/
+  components/
+    Navbar.jsx          # Hero & sticky navigation + mobile drawer
+    HeroSection.jsx     # Split hero with pop-out Espresso Tiramisu cutout
+    OurCollection.jsx   # Menu browser (Cakes, Brownies, Tiramisu, Cookies, Coffee, Tea)
+    AboutSection.jsx    # Brand story (2014–2026), choco-chip timeline & philosophy
+    TestimonialsSection.jsx
+    Footer.jsx          # Contact, store hours, social link & newsletter form
+    Overlays.jsx        # SearchModal & ProductDetailModal (Esc-accessible)
+    SocialIcons.jsx
+  data/
+    dessertsData.js     # Menu items (INR), categories & testimonials
+  App.jsx
+  index.css
+  main.jsx
+```
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Scripts
+```bash
+npm run dev       # Start local dev server
+npm run lint      # Run oxlint
+npm run build     # Build production bundle to dist/
+npm run preview   # Preview production build locally
+```

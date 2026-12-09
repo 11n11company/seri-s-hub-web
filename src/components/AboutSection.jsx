@@ -6,21 +6,18 @@ const STORY_CHAPTERS = [
     year: '2014',
     location: 'Jeddah, Saudi Arabia',
     title: 'Where Passion Began',
-    badge: 'bg-[#1BA94C] text-white',
     body: 'SERIS.HUB began with Sareena and her love for home-baked cakes and classes, supported every step of the way by her friends Fathima and Rubeena.',
   },
   {
     year: '2018',
     location: 'Kottakkal, Kerala',
     title: 'Home Kitchen Roots',
-    badge: 'bg-[#FF6B1A] text-white',
     body: 'Returning to Kerala, Sareena brought her craft home to Kottakkal—building lasting trust with every celebration cake baked from scratch.',
   },
   {
     year: '2026',
     location: 'SERIS.HUB, Kottakkal',
     title: 'Our Dedicated Atelier',
-    badge: 'bg-[#FDDD22] text-[#3B170B]',
     body: 'Sareena, Fathima, and Rubeena united to open a dedicated dessert and cake space rooted in warmth, friendship, and homemade care.',
   },
 ];
