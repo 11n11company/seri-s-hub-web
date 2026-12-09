@@ -84,15 +84,15 @@ export default function HeroSection({ onOpenSearch }) {
               </div>
             </motion.div>
 
-            {/* Right: Bright Yellow Rounded Backdrop Shape + Dessert Photography */}
+            {/* Right: Bright Yellow Rounded Backdrop Shape + Pop-Out Dessert Cutout */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.15 }}
-              className="lg:col-span-7 relative flex items-center justify-center pt-4 lg:pt-0"
+              className="lg:col-span-7 relative flex items-center justify-center pt-10 pb-6 lg:pt-8 lg:pb-4"
             >
               {/* Bright Yellow Rounded Shape */}
-              <div className="relative w-full max-w-[560px] bg-[#FDDD22] rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 flex items-center justify-center">
+              <div className="relative w-full max-w-[540px] h-[210px] sm:h-[250px] bg-[#FDDD22] rounded-[28px] sm:rounded-[36px] flex items-center justify-center">
                 {/* Playful Hand-Drawn Cake Sketch Accent */}
                 <svg
                   width="54"
@@ -100,21 +100,19 @@ export default function HeroSection({ onOpenSearch }) {
                   viewBox="0 0 64 64"
                   fill="none"
                   aria-hidden="true"
-                  className="hidden sm:block absolute top-5 left-5 text-[#3B170B]/70"
+                  className="hidden sm:block absolute top-5 left-5 text-[#3B170B]/75"
                 >
                   <path d="M12 36L52 24L56 46L12 52V36Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
                   <path d="M12 36C22 30 34 24 52 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                   <circle cx="34" cy="18" r="5" stroke="currentColor" strokeWidth="2.5" />
                 </svg>
 
-                {/* Realistic Dessert Photography */}
-                <div className="relative z-10 w-full max-w-[400px] aspect-[4/3] rounded-[24px] overflow-hidden shadow-xl border-4 border-white bg-white">
-                  <img
-                    src="/images/tiramisu-classic.webp"
-                    alt="Seri's Hub Handcrafted Espresso Tiramisu"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                {/* Pop-Out Dessert Photography (extending above & below the yellow shape) */}
+                <img
+                  src="/images/hero-dessert.webp"
+                  alt="Seri's Hub Signature Chocolate-Filled Butter Cookie"
+                  className="relative z-10 h-[270px] sm:h-[340px] lg:h-[360px] w-auto object-contain -mt-6 drop-shadow-[0_24px_30px_rgba(59,23,11,0.35)]"
+                />
 
                 {/* Playful Spark Lines */}
                 <svg
