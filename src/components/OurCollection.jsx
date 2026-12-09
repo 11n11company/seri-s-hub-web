@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COLLECTION_CATEGORIES, MENU_ITEMS, formatINR } from '../data/dessertsData';
 
 export default function OurCollection({ onSelectProduct }) {
@@ -23,12 +23,9 @@ export default function OurCollection({ onSelectProduct }) {
         {/* Header & Category Filter Pills */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-8">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
-                SERIS.HUB — OUR MENU
-              </span>
-              <span className="bg-[#1BA94C] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                {filtered.length} {filtered.length === 1 ? 'Item' : 'Items'}
+                SERIS.HUB — OUR MENU ({filtered.length})
               </span>
             </div>
             <h2 className="mt-2 font-chunky uppercase text-5xl sm:text-6xl lg:text-7xl text-[#3B170B] leading-[0.95]">
@@ -87,20 +84,6 @@ export default function OurCollection({ onSelectProduct }) {
                     : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                 }
               />
-
-              {/* Circular "Made with Love" Yellow Stamp */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:flex absolute top-4 left-4 w-16 h-16 rounded-full bg-white border-2 border-[#3B170B] items-center justify-center shadow-xs"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#FDDD22] flex items-center justify-center">
-                  <Heart className="w-4 h-4 text-[#3B170B] fill-[#3B170B]" />
-                </div>
-              </div>
-
-              <span className="absolute bottom-4 right-4 bg-[#FF6B1A] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                {featured.tag} • {featured.weight}
-              </span>
             </button>
 
             {/* Right Copy & INR Price */}
@@ -195,20 +178,11 @@ export default function OurCollection({ onSelectProduct }) {
                           : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                       }
                     />
-                    <span
-                      className={`absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${
-                        idx % 2 === 0
-                          ? 'bg-[#1BA94C] text-white'
-                          : 'bg-[#FF6B1A] text-white'
-                      }`}
-                    >
-                      {item.category}
-                    </span>
                   </button>
 
                   <div className="mt-5 px-1">
                     <div className="flex items-center justify-between text-[11px] uppercase tracking-wider font-bold text-[#6A331C]">
-                      <span>{item.tag}</span>
+                      <span>{item.category}</span>
                       <span>{item.weight}</span>
                     </div>
 

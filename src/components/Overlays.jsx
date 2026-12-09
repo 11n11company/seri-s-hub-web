@@ -137,16 +137,13 @@ export function ProductDetailModal({ product, onClose }) {
                 : 'w-full h-full max-h-[340px] object-cover rounded-2xl'
             }
           />
-          <span className="absolute top-4 left-4 bg-[#1BA94C] text-white px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-extrabold">
-            {product.tag}
-          </span>
         </div>
 
         <div className="md:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.2em] font-extrabold text-[#FF6B1A]">
+                <span className="text-[11px] uppercase tracking-[0.2em] font-extrabold text-[#6A331C]">
                   {product.category} • {product.weight}
                 </span>
                 <h3 className="mt-1 font-chunky text-3xl sm:text-4xl text-[#3B170B] leading-tight">

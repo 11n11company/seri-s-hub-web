@@ -51,7 +51,7 @@ export default function AboutSection() {
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#3B170B]/10 shadow-sm p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <span className="inline-block bg-[#FDDD22] text-[#3B170B] border border-[#3B170B]/20 text-[11px] uppercase tracking-[0.2em] font-extrabold px-3.5 py-1 rounded-full">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
                 About Seri&apos;s Hub
               </span>
               <h2 className="mt-4 font-chunky text-4xl sm:text-5xl lg:text-6xl uppercase text-[#3B170B] leading-[0.98]">
@@ -90,7 +90,7 @@ export default function AboutSection() {
               className="w-full h-full min-h-[300px] sm:min-h-[360px] object-cover rounded-[18px]"
             />
             <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-xs text-[#3B170B] p-4 rounded-2xl border border-[#3B170B]/15 shadow-sm">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#1BA94C] font-extrabold">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#6A331C] font-extrabold">
                 Fresh Baking Philosophy
               </p>
               <p className="mt-1 text-xs sm:text-sm font-medium text-[#3B170B] leading-relaxed">
@@ -115,7 +115,7 @@ export default function AboutSection() {
                 <span className="font-chunky text-4xl sm:text-5xl text-[#3B170B] leading-none">
                   {ch.year}
                 </span>
-                <span className={`text-[10px] uppercase tracking-wider font-extrabold px-3 py-1 rounded-full ${ch.badge}`}>
+                <span className="text-[11px] uppercase tracking-wider font-bold text-[#6A331C]">
                   {ch.location}
                 </span>
               </div>

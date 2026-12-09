@@ -22,21 +22,15 @@ export default function HeroSection({ onOpenSearch }) {
             </svg>
           </div>
 
-          {/* Oversized Chunky Headline + Tilted Green & Orange Badges */}
+          {/* Oversized Chunky Headline */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="relative text-center"
           >
-            <h1 className="font-chunky uppercase text-[#3B170B] text-[10vw] sm:text-[62px] lg:text-[84px] xl:text-[98px] leading-[0.95] tracking-tight inline-block relative">
+            <h1 className="font-chunky uppercase text-[#3B170B] text-[10vw] sm:text-[62px] lg:text-[84px] xl:text-[98px] leading-[0.95] tracking-tight inline-block">
               BAKE THE HAPPINESS
-              <span className="hidden md:inline-block absolute -top-2 left-[22%] -rotate-12 bg-[#1BA94C] text-white font-sans text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
-                FRESH
-              </span>
-              <span className="hidden md:inline-block absolute top-1/2 -translate-y-1/2 right-[8%] rotate-6 bg-[#FF6B1A] text-white font-sans text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
-                DELICIOUS
-              </span>
             </h1>
           </motion.div>
 
@@ -49,15 +43,6 @@ export default function HeroSection({ onOpenSearch }) {
               transition={{ duration: 0.55, delay: 0.08 }}
               className="lg:col-span-5"
             >
-              <div className="flex flex-wrap gap-2 mb-4 md:hidden">
-                <span className="bg-[#1BA94C] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                  FRESH
-                </span>
-                <span className="bg-[#FF6B1A] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
-                  DELICIOUS
-                </span>
-              </div>
-
               <h2 className="font-chunky uppercase text-2xl sm:text-3xl lg:text-[34px] text-[#3B170B] leading-[1.05]">
                 HANDCRAFTED CAKES &amp; DESSERTS FOR EVERY OCCASION
               </h2>

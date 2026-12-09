@@ -12,7 +12,7 @@ export default function TestimonialsSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
           <div>
-            <span className="inline-block bg-[#FF6B1A] text-white text-[10px] uppercase tracking-[0.2em] font-extrabold px-3.5 py-1 rounded-full">
+            <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
               Sweet Words
             </span>
             <h2 className="mt-3 font-chunky text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-[#3B170B]">
@@ -57,15 +57,8 @@ export default function TestimonialsSection() {
                 <div className="mt-8 pt-4 border-t border-current/15 flex flex-col gap-2">
                   <p className="font-display-round font-bold text-xl">{t.author}</p>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="opacity-75">{t.role}</span>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
-                        isFeatured
-                          ? 'bg-[#FDDD22] text-[#3B170B]'
-                          : 'bg-[#F7EFE4] text-[#3B170B]'
-                      }`}
-                    >
-                      {t.item}
+                    <span className="opacity-75">
+                      {t.role} • {t.item}
                     </span>
                   </div>
                 </div>
