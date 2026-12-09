@@ -89,16 +89,14 @@ export default function OurCollection({ onSelectProduct }) {
               />
 
               {/* Circular "Made with Love" Yellow Stamp */}
-              <motion.div
+              <div
                 aria-hidden="true"
-                animate={{ rotate: [0, 8, 0, -8, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                 className="hidden sm:flex absolute top-4 left-4 w-16 h-16 rounded-full bg-white border-2 border-[#3B170B] items-center justify-center shadow-xs"
               >
                 <div className="w-10 h-10 rounded-full bg-[#FDDD22] flex items-center justify-center">
                   <Heart className="w-4 h-4 text-[#3B170B] fill-[#3B170B]" />
                 </div>
-              </motion.div>
+              </div>
 
               <span className="absolute bottom-4 right-4 bg-[#FF6B1A] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
                 {featured.tag} • {featured.weight}
