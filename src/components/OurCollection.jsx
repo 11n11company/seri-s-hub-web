@@ -109,12 +109,6 @@ export default function OurCollection({ onSelectProduct }) {
                 <p className="mt-4 text-sm sm:text-base text-[#6A331C] leading-relaxed max-w-lg font-medium">
                   {featured.description}
                 </p>
-
-                {featured.ingredients && (
-                  <p className="mt-4 inline-block bg-[#F7EFE4] text-[#3B170B] text-xs font-semibold px-4 py-2 rounded-xl border border-[#3B170B]/10">
-                    {featured.ingredients}
-                  </p>
-                )}
               </div>
 
               <div className="mt-8 pt-6 border-t border-[#3B170B]/10 flex flex-wrap items-center justify-between gap-4">
