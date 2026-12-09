@@ -20,9 +20,14 @@ export default function OurCollection({ onSelectProduct }) {
         {/* Editorial Header & 6 Category Tabs */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-8 pb-10 border-b-2 border-[#310300]">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.26em] font-bold text-[#6A2810]">
-              SERIS.HUB
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="text-[11px] uppercase tracking-[0.26em] font-bold text-[#6A2810]">
+                SERIS.HUB
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold bg-[#310300] text-[#C9AE49] px-2.5 py-0.5">
+                {filtered.length} {filtered.length === 1 ? 'Item' : 'Items'}
+              </span>
+            </div>
             <h2 className="mt-2 font-editorial uppercase text-7xl sm:text-8xl lg:text-[112px] text-[#310300] leading-[0.82]">
               OUR MENU
             </h2>
@@ -153,7 +158,7 @@ export default function OurCollection({ onSelectProduct }) {
                     onClick={() => onSelectProduct(item)}
                     className={`px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       isDark
-                        ? 'bg-[#FFC69F] text-[#310300] hover:bg-[#FF2309] hover:text-white'
+                        ? 'bg-[#EFE0D2] text-[#310300] hover:bg-[#C9AE49] hover:text-[#310300]'
                         : 'bg-[#310300] text-[#EFE0D2] hover:bg-[#FF2309] hover:text-white'
                     }`}
                   >

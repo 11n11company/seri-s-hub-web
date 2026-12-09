@@ -30,7 +30,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
       >
         {/* Left: Original Seri's Hub Logo + Wordmark */}
         <a href="#home" className="flex items-center gap-3.5 shrink-0 group">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full p-1 flex items-center justify-center overflow-hidden shadow-sm">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
             <img
               src="/images/seris-logo.png"
               alt="Seri's Hub Logo"
@@ -47,7 +47,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
             </span>
             <span
               className={`text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold block mt-1 ${
-                isHero ? 'text-[#310300]/80' : 'text-[#FFC69F]/80'
+                isHero ? 'text-[#310300]/85' : 'text-[#C9AE49]'
               }`}
             >
               Desserts and Cakes
@@ -66,7 +66,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
                   ? idx === 0
                     ? 'text-white border-b-2 border-white'
                     : 'text-[#310300] hover:text-white'
-                  : 'text-[#EFE0D2]/85 hover:text-[#FFC69F]'
+                  : 'text-[#EFE0D2]/85 hover:text-[#C9AE49]'
               }`}
             >
               {link.label}
@@ -82,8 +82,8 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
             aria-label="Search desserts"
             className={`p-1.5 transition-colors cursor-pointer ${
               isHero
-                ? 'text-[#310300] lg:text-[#EFE0D2] hover:text-[#FFC69F]'
-                : 'text-[#EFE0D2] hover:text-[#FFC69F]'
+                ? 'text-[#310300] lg:text-[#EFE0D2] hover:text-[#C9AE49]'
+                : 'text-[#EFE0D2] hover:text-[#C9AE49]'
             }`}
           >
             <Search className="w-5 h-5" />
@@ -93,6 +93,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
             className={`lg:hidden p-1.5 cursor-pointer ${
               isHero ? 'text-[#310300]' : 'text-[#EFE0D2]'
             }`}
@@ -110,7 +111,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
               key={link.label}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="text-sm font-semibold uppercase tracking-[0.18em] py-1 hover:text-[#FFC69F] transition-colors"
+              className="text-sm font-semibold uppercase tracking-[0.18em] py-1 hover:text-[#C9AE49] transition-colors"
             >
               {link.label}
             </a>

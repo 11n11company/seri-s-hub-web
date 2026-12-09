@@ -37,7 +37,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-5 bg-[#310300] text-[#EFE0D2] flex items-center gap-3">
-          <Search className="w-5 h-5 text-[#FFC69F]" />
+          <Search className="w-5 h-5 text-[#C9AE49]" />
           <input
             type="text"
             autoFocus
@@ -49,14 +49,14 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer hover:text-[#FFC69F]"
+            className="cursor-pointer hover:text-[#C9AE49]"
             aria-label="Close Search"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#310300]/15 bg-[#EFE0D2]">
+        <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#310300]/15 bg-[#FAF6F0]">
           {results.length === 0 ? (
             <div className="p-8 text-center text-sm text-[#6A2810]">
               No desserts matched &ldquo;{query}&rdquo;. Try Cakes, Brownies, Tiramisu, Cookies, Coffee, or Tea.
@@ -70,13 +70,13 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
                   onClose();
                   onSelectProduct(item);
                 }}
-                className="w-full p-4 flex items-center justify-between gap-4 hover:bg-[#FFC69F]/45 transition-colors text-left cursor-pointer"
+                className="w-full p-4 flex items-center justify-between gap-4 hover:bg-[#EFE0D2] transition-colors text-left cursor-pointer"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-14 h-14 object-cover bg-[#FFC69F] shrink-0"
+                    className="w-14 h-14 object-cover bg-[#EFE0D2] shrink-0"
                   />
                   <div className="min-w-0">
                     <h4 className="font-condensed text-2xl uppercase text-[#310300] truncate leading-none">

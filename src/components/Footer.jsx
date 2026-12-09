@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-white rounded-full p-1.5 flex items-center justify-center shrink-0">
+                <div className="w-16 h-16 bg-white rounded-full p-0.5 flex items-center justify-center shrink-0">
                   <img
                     src="/images/seris-logo.png"
                     alt="Seri's Hub Original Logo"
@@ -77,7 +77,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-[#EFE0D2]/80 hover:text-[#FFC69F] transition-colors"
+                      className="text-[#EFE0D2]/80 hover:text-[#C9AE49] transition-colors"
                     >
                       {link.label}
                     </a>
@@ -92,21 +92,21 @@ export default function Footer() {
               </p>
               <ul className="space-y-3 text-sm text-[#EFE0D2]/80">
                 <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#FFC69F] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#C9AE49] shrink-0 mt-0.5" />
                   <span>Kottakkal, Malappuram, Kerala, India</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Clock className="w-4 h-4 text-[#FFC69F] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#C9AE49] shrink-0 mt-0.5" />
                   <span>Daily: 9:30 AM – 10:00 PM</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 text-[#FFC69F] shrink-0 mt-0.5" />
-                  <a href="tel:+919847023410" className="hover:text-[#FFC69F] transition-colors">
+                  <Phone className="w-4 h-4 text-[#C9AE49] shrink-0 mt-0.5" />
+                  <a href="tel:+919847023410" className="hover:text-[#C9AE49] transition-colors">
                     +91 98470 23410
                   </a>
                 </li>
                 <li className="pt-1 text-white font-medium">
-                  <a href="mailto:hello@serishub.com" className="hover:text-[#FFC69F] transition-colors">
+                  <a href="mailto:hello@serishub.com" className="hover:text-[#C9AE49] transition-colors">
                     hello@serishub.com
                   </a>
                 </li>
@@ -144,13 +144,13 @@ export default function Footer() {
               <button
                 type="submit"
                 aria-label="Subscribe"
-                className="bg-[#FF2309] text-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-[#FFC69F] hover:text-[#310300] transition-colors cursor-pointer flex items-center gap-1.5"
+                className="bg-[#FF2309] text-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-[#C9AE49] hover:text-[#310300] transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 {subscribed ? <Check className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
               </button>
             </form>
             {subscribed && (
-              <p className="mt-2 text-xs text-[#FFC69F]">
+              <p className="mt-2 text-xs text-[#C9AE49]">
                 Welcome to Seri&apos;s Hub — you&apos;re on the list!
               </p>
             )}

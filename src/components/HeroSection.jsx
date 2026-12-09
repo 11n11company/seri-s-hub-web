@@ -6,7 +6,7 @@ export default function HeroSection({ onOpenSearch }) {
   return (
     <section
       id="home"
-      className="relative w-full min-h-[640px] lg:min-h-[720px] bg-[#C89F72] overflow-hidden flex flex-col justify-between"
+      className="relative w-full min-h-[640px] lg:min-h-[700px] xl:min-h-[740px] bg-[#C89F72] overflow-hidden flex flex-col justify-between"
     >
       {/* Right Deep Chocolate Vertical Panel (Desktop Split-Screen) */}
       <div
@@ -42,13 +42,13 @@ export default function HeroSection({ onOpenSearch }) {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#collection"
-              className="px-8 py-3.5 rounded-full bg-[#310300] text-[#EFE0D2] text-sm font-semibold hover:bg-[#6A2810] transition-colors shadow-md"
+              className="px-8 py-3.5 rounded-full bg-[#310300] text-[#EFE0D2] text-sm font-semibold hover:bg-[#6A2810] transition-colors shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Explore Menu
             </a>
             <a
               href="#about"
-              className="px-8 py-3.5 rounded-full border border-[#310300] text-[#310300] text-sm font-semibold hover:bg-[#310300] hover:text-[#EFE0D2] transition-colors"
+              className="px-8 py-3.5 rounded-full border border-[#310300] text-[#310300] text-sm font-semibold hover:bg-[#310300] hover:text-[#EFE0D2] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#310300]"
             >
               Our Story
             </a>

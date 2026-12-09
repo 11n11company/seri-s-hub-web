@@ -7,7 +7,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="w-full bg-[#FAF6F0] text-[#310300] border-t border-[#310300]/15 py-16 sm:py-20"
+      className="w-full bg-[#FAF6F0] text-[#310300] border-t border-[#310300]/15 py-16 lg:py-24"
     >
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#310300]/15">
@@ -32,10 +32,10 @@ export default function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`p-8 flex flex-col justify-between border ${
+              className={`p-8 lg:p-10 flex flex-col justify-between border transition-colors ${
                 idx === 1
-                  ? 'bg-[#310300] text-[#EFE0D2] border-[#310300]'
-                  : 'bg-white text-[#310300] border-[#310300]/15'
+                  ? 'bg-[#310300] text-[#EFE0D2] border-[#310300] border-t-4 border-t-[#C9AE49]'
+                  : 'bg-white text-[#310300] border-[#310300]/15 hover:border-[#6A2810]/40'
               }`}
             >
               <div>

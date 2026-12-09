@@ -61,7 +61,7 @@ export default function AboutSection() {
 
             {/* Original Seri's Hub Brand Emblem */}
             <div className="mt-10 pt-8 border-t border-[#310300]/15 flex items-center gap-5">
-              <div className="w-20 h-20 bg-white rounded-full p-2 flex items-center justify-center shrink-0 shadow-md border border-[#C9AE49]/40">
+              <div className="w-24 h-24 bg-white rounded-full p-0.5 flex items-center justify-center shrink-0 shadow-md border border-[#C9AE49]/40">
                 <img
                   src="/images/seris-logo.png"
                   alt="Seri's Hub Original Logo"
@@ -129,12 +129,12 @@ export default function AboutSection() {
         {/* Ingredients & Philosophy Strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EFE0D2]/15 bg-[#310300] text-[#EFE0D2]">
           {PHILOSOPHY.map((item) => (
-            <div key={item.title} className="p-8 sm:p-10">
-              <span className="inline-block w-6 h-0.5 bg-[#C9AE49] mb-4" />
-              <h4 className="font-condensed text-2xl uppercase text-[#FFC69F] leading-none">
+            <div key={item.title} className="p-8 sm:p-10 lg:p-12">
+              <span className="inline-block w-8 h-0.5 bg-[#C9AE49] mb-4" />
+              <h4 className="font-condensed text-2xl sm:text-3xl uppercase text-[#EFE0D2] leading-none">
                 {item.title}
               </h4>
-              <p className="mt-2.5 text-sm text-[#EFE0D2]/75 leading-relaxed">
+              <p className="mt-2.5 text-sm text-[#EFE0D2]/80 leading-relaxed">
                 {item.detail}
               </p>
             </div>
