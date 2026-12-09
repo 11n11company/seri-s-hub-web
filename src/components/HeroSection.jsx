@@ -1,90 +1,136 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ChevronRight } from 'lucide-react';
 import Navbar from './Navbar';
 
 export default function HeroSection({ onOpenSearch }) {
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-[640px] lg:min-h-[700px] xl:min-h-[740px] bg-[#C89F72] overflow-hidden flex flex-col justify-between"
-    >
-      {/* Right Deep Chocolate Vertical Panel (Desktop Split-Screen) */}
-      <div
-        aria-hidden="true"
-        className="hidden lg:block absolute top-0 right-0 bottom-0 w-[33%] bg-[#310300] z-0"
-      />
-
+    <section id="home" className="w-full bg-[#F7EFE4] pb-10 sm:pb-14">
       {/* Top Navigation */}
       <Navbar variant="hero" onOpenSearch={onOpenSearch} />
 
-      {/* Main Split-Screen Content */}
-      <div className="relative z-10 max-w-[1600px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 items-center px-5 sm:px-8 lg:px-12 py-8 lg:py-0">
-        {/* Left Column: Headline, Copy & CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-6 py-4 lg:py-16 pr-0 lg:pr-8"
-        >
-          <h1 className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] font-bold leading-[1.1] tracking-tight">
-            <span className="text-white block">
-              Craving <span className="text-[#310300]">Desserts?</span>
-            </span>
-            <span className="text-white block mt-1">
-              We&apos;ve Got the Sweetness!
-            </span>
-          </h1>
-
-          <p className="mt-5 text-sm sm:text-base text-[#310300]/90 max-w-md leading-relaxed font-medium">
-            From warm ovens to happy moments! Our cakes, brownies, and cookies are crafted with rich Belgian chocolate, real butter, and homemade love in every batch.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#collection"
-              className="px-8 py-3.5 rounded-full bg-[#310300] text-[#EFE0D2] text-sm font-semibold hover:bg-[#6A2810] transition-colors shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Explore Menu
-            </a>
-            <a
-              href="#about"
-              className="px-8 py-3.5 rounded-full border border-[#310300] text-[#310300] text-sm font-semibold hover:bg-[#310300] hover:text-[#EFE0D2] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#310300]"
-            >
-              Our Story
-            </a>
+      {/* Rounded White Hero Content Panel */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-2">
+        <div className="bg-white rounded-[28px] sm:rounded-[40px] border border-[#3B170B]/10 shadow-sm px-6 sm:px-10 lg:px-14 py-8 sm:py-12 lg:py-14 relative overflow-hidden">
+          {/* Playful Top Doodles */}
+          <div className="hidden sm:flex justify-between items-center px-12 mb-2 pointer-events-none select-none">
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none" className="text-[#FF6B1A]">
+              <path d="M6 20C3 14 9 10 6 4M18 20C15 14 21 10 18 4M30 20C27 14 33 10 30 4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="text-[#FDDD22]">
+              <path d="M6 22L14 6M14 24L24 12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            </svg>
           </div>
-        </motion.div>
 
-        {/* Center-Right: Large Dessert Photography Overlapping the Split */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.12 }}
-          className="lg:col-span-4 flex items-center justify-center relative py-4 lg:py-0"
-        >
-          <img
-            src="/images/hero-dessert.webp"
-            alt="Seri's Hub Signature Chocolate-Filled Butter Cookie"
-            className="w-[270px] sm:w-[340px] lg:w-[400px] xl:w-[440px] h-auto object-contain drop-shadow-[0_28px_40px_rgba(49,3,0,0.45)]"
-          />
-        </motion.div>
+          {/* Oversized Chunky Headline + Tilted Green & Orange Badges */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="relative text-center"
+          >
+            <h1 className="font-chunky uppercase text-[#3B170B] text-[10vw] sm:text-[62px] lg:text-[84px] xl:text-[98px] leading-[0.95] tracking-tight inline-block relative">
+              BAKE THE HAPPINESS
+              <span className="hidden md:inline-block absolute -top-2 left-[22%] -rotate-12 bg-[#1BA94C] text-white font-sans text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+                FRESH
+              </span>
+              <span className="hidden md:inline-block absolute top-1/2 -translate-y-1/2 right-[8%] rotate-6 bg-[#FF6B1A] text-white font-sans text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+                DELICIOUS
+              </span>
+            </h1>
+          </motion.div>
 
-        {/* Right Deep Chocolate Panel: Oversized Vertical Typography */}
-        <div className="hidden lg:flex lg:col-span-2 items-center justify-end pr-2 xl:pr-4 select-none">
-          <span className="font-condensed uppercase text-[110px] xl:text-[132px] leading-none tracking-[0.04em] text-[#C89F72] writing-vertical-rl rotate-180">
-            DESSERTS
-          </span>
+          {/* Lower Split: Copy & CTAs on Left + Yellow Shape & Dessert Photo on Right */}
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Copy & Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-5"
+            >
+              <div className="flex flex-wrap gap-2 mb-4 md:hidden">
+                <span className="bg-[#1BA94C] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                  FRESH
+                </span>
+                <span className="bg-[#FF6B1A] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                  DELICIOUS
+                </span>
+              </div>
+
+              <h2 className="font-chunky uppercase text-2xl sm:text-3xl lg:text-[34px] text-[#3B170B] leading-[1.05]">
+                HANDCRAFTED CAKES &amp; DESSERTS FOR EVERY OCCASION
+              </h2>
+
+              <p className="mt-4 text-sm sm:text-base text-[#6A331C] leading-relaxed max-w-md font-medium">
+                From rich Belgian fudge cakes to freshly brewed coffee and tiramisu, we craft desserts that bring people together.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <a
+                  href="#collection"
+                  className="px-8 py-3.5 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-sm font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors shadow-xs"
+                >
+                  Explore Menu
+                </a>
+
+                <a
+                  href="#about"
+                  className="inline-flex items-center gap-1 text-sm font-extrabold uppercase tracking-wider text-[#3B170B] hover:text-[#FF6B1A] transition-colors"
+                >
+                  Our Story
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Right: Bright Yellow Rounded Backdrop Shape + Dessert Photography */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, delay: 0.15 }}
+              className="lg:col-span-7 relative flex items-center justify-center pt-4 lg:pt-0"
+            >
+              {/* Bright Yellow Rounded Shape */}
+              <div className="relative w-full max-w-[560px] bg-[#FDDD22] rounded-[28px] sm:rounded-[36px] p-5 sm:p-8 flex items-center justify-center">
+                {/* Playful Hand-Drawn Cake Sketch Accent */}
+                <svg
+                  width="54"
+                  height="54"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  aria-hidden="true"
+                  className="hidden sm:block absolute top-5 left-5 text-[#3B170B]/70"
+                >
+                  <path d="M12 36L52 24L56 46L12 52V36Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+                  <path d="M12 36C22 30 34 24 52 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                  <circle cx="34" cy="18" r="5" stroke="currentColor" strokeWidth="2.5" />
+                </svg>
+
+                {/* Realistic Dessert Photography */}
+                <div className="relative z-10 w-full max-w-[400px] aspect-[4/3] rounded-[24px] overflow-hidden shadow-xl border-4 border-white bg-white">
+                  <img
+                    src="/images/tiramisu-classic.webp"
+                    alt="Seri's Hub Handcrafted Espresso Tiramisu"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Playful Spark Lines */}
+                <svg
+                  width="36"
+                  height="42"
+                  viewBox="0 0 36 42"
+                  fill="none"
+                  aria-hidden="true"
+                  className="hidden sm:block absolute bottom-6 right-5 text-[#3B170B]"
+                >
+                  <path d="M6 12L22 6M8 22L28 22M6 32L22 38" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+              </div>
+            </motion.div>
+          </div>
         </div>
-      </div>
-
-      {/* Mobile Chocolate Bottom Accent Strip (preserves split palette on small screens) */}
-      <div className="lg:hidden w-full bg-[#310300] text-[#C89F72] px-5 py-3 flex items-center justify-between">
-        <span className="font-condensed uppercase text-2xl tracking-[0.12em]">
-          SERI&apos;S HUB • DESSERTS &amp; CAKES
-        </span>
-        <span className="text-[11px] uppercase tracking-[0.2em] text-[#EFE0D2]/80 font-semibold">
-          Fresh Daily
-        </span>
       </div>
     </section>
   );

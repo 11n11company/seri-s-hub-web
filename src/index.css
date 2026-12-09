@@ -2,22 +2,20 @@
 
 @layer base {
   :root {
-    --peach: #FFC69F;
-    --red-orange: #FF2309;
-    --deep-chocolate: #310300;
-    --brown: #6A2810;
-    --warm-brown: #A95329;
-    --cream: #EFE0D2;
-    --off-white: #FAF6F0;
-    --muted-gold: #C9AE49;
-    --caramel: #C89F72;
+    --cream-bg: #F7EFE4;
+    --card-white: #FFFFFF;
+    --chocolate: #3B170B;
+    --chocolate-soft: #6A331C;
+    --sun-yellow: #FDDD22;
+    --badge-green: #1BA94C;
+    --badge-orange: #FF6B1A;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Manrope', 'Inter', sans-serif;
-    background-color: #EFE0D2;
-    color: #310300;
+    font-family: 'Manrope', sans-serif;
+    background-color: #F7EFE4;
+    color: #3B170B;
   }
 
   html,
@@ -27,20 +25,15 @@
   }
 }
 
-.font-editorial {
-  font-family: 'Six Caps', 'Bebas Neue', sans-serif;
-  letter-spacing: 0.015em;
-  line-height: 0.84;
+.font-chunky {
+  font-family: 'Titan One', 'Fredoka', sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 0.94;
 }
 
-.font-condensed {
-  font-family: 'Bebas Neue', sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 0.9;
-}
-
-.writing-vertical-rl {
-  writing-mode: vertical-rl;
+.font-display-round {
+  font-family: 'Fredoka', 'Manrope', sans-serif;
+  line-height: 1.05;
 }
 
 /* Custom subtle scrollbar */
@@ -48,11 +41,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #EFE0D2;
+  background: #F7EFE4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #6A2810;
+  background: #3B170B;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #310300;
+  background: #6A331C;
 }

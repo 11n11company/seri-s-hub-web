@@ -7,63 +7,71 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="w-full bg-[#FAF6F0] text-[#310300] border-t border-[#310300]/15 py-16 lg:py-24"
+      className="w-full bg-[#F7EFE4] text-[#3B170B] py-12 sm:py-16 lg:py-20"
     >
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#310300]/15">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.25em] font-bold text-[#A95329]">
+            <span className="inline-block bg-[#FF6B1A] text-white text-[10px] uppercase tracking-[0.2em] font-extrabold px-3.5 py-1 rounded-full">
               Sweet Words
             </span>
-            <h2 className="mt-2 font-editorial text-7xl sm:text-8xl lg:text-[104px] uppercase leading-[0.82] text-[#310300]">
+            <h2 className="mt-3 font-chunky text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-[#3B170B]">
               CUSTOMER TESTIMONIALS
             </h2>
           </div>
-          <p className="text-sm text-[#6A2810] max-w-xs">
+          <p className="text-sm text-[#6A331C] max-w-xs font-medium">
             Notes from hosts, food stylists, and dessert devotees who celebrate with Seri&apos;s Hub.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t, idx) => (
-            <motion.blockquote
-              key={t.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`p-8 lg:p-10 flex flex-col justify-between border transition-colors ${
-                idx === 1
-                  ? 'bg-[#310300] text-[#EFE0D2] border-[#310300] border-t-4 border-t-[#C9AE49]'
-                  : 'bg-white text-[#310300] border-[#310300]/15 hover:border-[#6A2810]/40'
-              }`}
-            >
-              <div>
-                <div className="flex items-center gap-1 mb-5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${
-                        idx === 1
-                          ? 'fill-[#C9AE49] text-[#C9AE49]'
-                          : 'fill-[#A95329] text-[#A95329]'
-                      }`}
-                    />
-                  ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {TESTIMONIALS.map((t, idx) => {
+            const isFeatured = idx === 1;
+            return (
+              <motion.blockquote
+                key={t.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className={`p-8 rounded-[28px] border flex flex-col justify-between shadow-xs ${
+                  isFeatured
+                    ? 'bg-[#3B170B] text-[#F7EFE4] border-[#3B170B]'
+                    : 'bg-white text-[#3B170B] border-[#3B170B]/10'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-1.5 mb-5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-4 h-4 fill-[#FDDD22] text-[#FDDD22]"
+                      />
+                    ))}
+                  </div>
+                  <p className="text-base sm:text-lg leading-relaxed font-medium">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
                 </div>
-                <p className="text-base sm:text-lg leading-relaxed font-medium">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
 
-              <div className="mt-8 pt-4 border-t border-current/15">
-                <p className="font-condensed text-2xl uppercase tracking-wide">{t.author}</p>
-                <p className="text-xs opacity-75 mt-0.5">
-                  {t.role} • Ordered {t.item}
-                </p>
-              </div>
-            </motion.blockquote>
-          ))}
+                <div className="mt-8 pt-4 border-t border-current/15 flex flex-col gap-2">
+                  <p className="font-display-round font-bold text-xl">{t.author}</p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="opacity-75">{t.role}</span>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                        isFeatured
+                          ? 'bg-[#FDDD22] text-[#3B170B]'
+                          : 'bg-[#F7EFE4] text-[#3B170B]'
+                      }`}
+                    >
+                      {t.item}
+                    </span>
+                  </div>
+                </div>
+              </motion.blockquote>
+            );
+          })}
         </div>
       </div>
     </section>

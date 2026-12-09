@@ -17,10 +17,10 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="w-full bg-[#310300] text-[#EFE0D2] border-t border-[#C9AE49]/25"
+      className="w-full bg-[#3B170B] text-[#F7EFE4] rounded-t-[32px] sm:rounded-t-[44px] mt-8"
     >
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#EFE0D2]/15">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12 border-b border-[#F7EFE4]/15">
           {/* Brand Column with Original Seri's Hub Logo */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
@@ -33,16 +33,16 @@ export default function Footer() {
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-2xl text-white tracking-tight">
-                    Seri&apos;s Hub
+                  <h3 className="font-chunky text-2xl text-white tracking-tight">
+                    Seri&apos;s Hub<span className="text-[#FF6B1A]">.</span>
                   </h3>
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#C9AE49] font-semibold">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#FDDD22] font-extrabold mt-0.5">
                     Desserts and Cakes
                   </p>
                 </div>
               </div>
 
-              <p className="mt-6 text-sm text-[#EFE0D2]/75 max-w-sm leading-relaxed">
+              <p className="mt-6 text-sm text-[#F7EFE4]/80 max-w-sm leading-relaxed">
                 Homemade goodness. Made to be shared. Crafted from a journey of passion and friendship from Jeddah (2014) to Kottakkal (2026).
               </p>
             </div>
@@ -53,17 +53,17 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 border border-[#EFE0D2]/25 flex items-center justify-center hover:bg-[#FF2309] hover:border-[#FF2309] hover:text-white transition-colors"
+                className="w-10 h-10 rounded-full border border-[#F7EFE4]/25 flex items-center justify-center hover:bg-[#FDDD22] hover:border-[#FDDD22] hover:text-[#3B170B] transition-colors"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Navigation & Customer Support */}
+          {/* Navigation & Store Support */}
           <div className="lg:col-span-4 grid grid-cols-2 gap-8">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C9AE49] font-bold mb-4">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#FDDD22] font-extrabold mb-4">
                 Navigation
               </p>
               <ul className="space-y-2.5 text-sm">
@@ -77,7 +77,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-[#EFE0D2]/80 hover:text-[#C9AE49] transition-colors"
+                      className="text-[#F7EFE4]/85 hover:text-[#FDDD22] transition-colors font-medium"
                     >
                       {link.label}
                     </a>
@@ -87,30 +87,30 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C9AE49] font-bold mb-4">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#FDDD22] font-extrabold mb-4">
                 Store &amp; Support
               </p>
-              <ul className="space-y-3 text-sm text-[#EFE0D2]/80">
+              <ul className="space-y-3 text-sm text-[#F7EFE4]/85">
                 <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#C9AE49] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#FDDD22] shrink-0 mt-0.5" />
                   <span>Kottakkal, Malappuram, Kerala, India</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Clock className="w-4 h-4 text-[#C9AE49] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#FDDD22] shrink-0 mt-0.5" />
                   <span>Daily: 9:30 AM – 10:00 PM</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 text-[#C9AE49] shrink-0 mt-0.5" />
-                  <a href="tel:+919847023410" className="hover:text-[#C9AE49] transition-colors">
+                  <Phone className="w-4 h-4 text-[#FDDD22] shrink-0 mt-0.5" />
+                  <a href="tel:+919847023410" className="hover:text-[#FDDD22] transition-colors">
                     +91 98470 23410
                   </a>
                 </li>
-                <li className="pt-1 text-white font-medium">
-                  <a href="mailto:hello@serishub.com" className="hover:text-[#C9AE49] transition-colors">
+                <li className="pt-1 text-white font-semibold">
+                  <a href="mailto:hello@serishub.com" className="hover:text-[#FDDD22] transition-colors">
                     hello@serishub.com
                   </a>
                 </li>
-                <li className="text-xs text-[#EFE0D2]/60">
+                <li className="text-xs text-[#F7EFE4]/60">
                   48-hour notice for bespoke multi-tier cakes.
                 </li>
               </ul>
@@ -119,38 +119,38 @@ export default function Footer() {
 
           {/* Newsletter & Sweet Dispatch */}
           <div className="lg:col-span-4">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C9AE49] font-bold mb-4">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#FDDD22] font-extrabold mb-3">
               Sweet Dispatch
             </p>
-            <h4 className="font-condensed text-3xl uppercase text-white leading-none">
-              JOIN THE TASTING LIST
+            <h4 className="font-display-round font-bold text-2xl sm:text-3xl text-white leading-tight">
+              Join the Tasting List
             </h4>
-            <p className="mt-2 text-sm text-[#EFE0D2]/75 leading-relaxed">
+            <p className="mt-2 text-sm text-[#F7EFE4]/80 leading-relaxed">
               Receive seasonal cake drops, festive hampers, and limited-edition cookie boxes straight from our oven.
             </p>
 
-            <form onSubmit={handleSubscribe} className="mt-5 flex">
+            <form onSubmit={handleSubscribe} className="mt-5 flex items-center gap-2">
               <div className="relative flex-1">
-                <Mail className="w-4 h-4 text-[#310300]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#3B170B]/50 absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full bg-[#EFE0D2] text-[#310300] placeholder:text-[#310300]/50 pl-10 pr-4 py-3 text-sm focus:outline-none"
+                  className="w-full rounded-full bg-white text-[#3B170B] placeholder:text-[#3B170B]/50 pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FDDD22]"
                 />
               </div>
               <button
                 type="submit"
                 aria-label="Subscribe"
-                className="bg-[#FF2309] text-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-[#C9AE49] hover:text-[#310300] transition-colors cursor-pointer flex items-center gap-1.5"
+                className="w-11 h-11 rounded-full bg-[#FDDD22] text-[#3B170B] hover:bg-[#FF6B1A] hover:text-white transition-colors cursor-pointer flex items-center justify-center shrink-0"
               >
                 {subscribed ? <Check className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
               </button>
             </form>
             {subscribed && (
-              <p className="mt-2 text-xs text-[#C9AE49]">
+              <p className="mt-2 text-xs text-[#FDDD22] font-semibold">
                 Welcome to Seri&apos;s Hub — you&apos;re on the list!
               </p>
             )}
@@ -158,9 +158,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#EFE0D2]/60">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7EFE4]/65">
           <p>© 2026 Seri&apos;s Hub — Desserts and Cakes. All rights reserved.</p>
-          <p className="uppercase tracking-[0.2em] text-[#C9AE49]">
+          <p className="uppercase tracking-[0.2em] text-[#FDDD22] font-bold">
             Crafted with Belgian Chocolate &amp; Love
           </p>
         </div>

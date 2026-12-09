@@ -17,20 +17,14 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
     <header
       className={
         isHero
-          ? 'w-full relative z-30'
-          : 'sticky top-0 z-40 w-full bg-[#310300]/95 backdrop-blur-md border-b border-[#C9AE49]/20 px-4 sm:px-8 lg:px-12 py-3.5 text-[#EFE0D2]'
+          ? 'w-full relative z-30 bg-[#F7EFE4]'
+          : 'sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#3B170B]/10 shadow-xs text-[#3B170B]'
       }
     >
-      <div
-        className={
-          isHero
-            ? 'max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 pt-5 pb-4 flex items-center justify-between gap-4'
-            : 'max-w-[1600px] mx-auto flex items-center justify-between gap-4'
-        }
-      >
-        {/* Left: Original Seri's Hub Logo + Wordmark */}
-        <a href="#home" className="flex items-center gap-3.5 shrink-0 group">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-4">
+        {/* Left: Seri's Hub Logo & Chunky Wordmark */}
+        <a href="#home" className="flex items-center gap-3 shrink-0 group">
+          <div className="w-12 h-12 sm:w-13 sm:h-13 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden border-2 border-[#3B170B]/15 shadow-xs">
             <img
               src="/images/seris-logo.png"
               alt="Seri's Hub Logo"
@@ -38,35 +32,25 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
             />
           </div>
           <div className="leading-none">
-            <span
-              className={`font-bold tracking-tight text-xl sm:text-2xl block ${
-                isHero ? 'text-white' : 'text-[#EFE0D2]'
-              }`}
-            >
-              Seri&apos;s Hub
+            <span className="font-chunky text-xl sm:text-2xl text-[#3B170B] block tracking-tight">
+              Seri&apos;s Hub<span className="text-[#FF6B1A]">.</span>
             </span>
-            <span
-              className={`text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold block mt-1 ${
-                isHero ? 'text-[#310300]/85' : 'text-[#C9AE49]'
-              }`}
-            >
-              Desserts and Cakes
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-bold text-[#6A331C] block mt-1">
+              DESSERTS &amp; CAKES
             </span>
           </div>
         </a>
 
         {/* Center: Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
           {NAV_LINKS.map((link, idx) => (
             <a
               key={link.label}
               href={link.href}
-              className={`text-sm font-medium transition-colors pb-1 ${
-                isHero
-                  ? idx === 0
-                    ? 'text-white border-b-2 border-white'
-                    : 'text-[#310300] hover:text-white'
-                  : 'text-[#EFE0D2]/85 hover:text-[#C9AE49]'
+              className={`text-sm font-bold transition-colors pb-1 ${
+                idx === 0 && isHero
+                  ? 'text-[#3B170B] border-b-[3px] border-[#FDDD22]'
+                  : 'text-[#3B170B]/80 hover:text-[#3B170B] hover:border-b-[3px] hover:border-[#FDDD22]'
               }`}
             >
               {link.label}
@@ -74,29 +58,30 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
           ))}
         </nav>
 
-        {/* Right: Search & Mobile Toggle */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Right: Search, Yellow Pill CTA & Mobile Toggle */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Search desserts"
-            className={`p-1.5 transition-colors cursor-pointer ${
-              isHero
-                ? 'text-[#310300] lg:text-[#EFE0D2] hover:text-[#C9AE49]'
-                : 'text-[#EFE0D2] hover:text-[#C9AE49]'
-            }`}
+            className="w-10 h-10 rounded-full bg-white border border-[#3B170B]/15 text-[#3B170B] flex items-center justify-center hover:bg-[#FDDD22] transition-colors cursor-pointer"
           >
-            <Search className="w-5 h-5" />
+            <Search className="w-4 h-4" />
           </button>
+
+          <a
+            href="#collection"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors"
+          >
+            Our Menu
+          </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
-            className={`lg:hidden p-1.5 cursor-pointer ${
-              isHero ? 'text-[#310300]' : 'text-[#EFE0D2]'
-            }`}
+            className="lg:hidden w-10 h-10 rounded-full bg-white border border-[#3B170B]/15 text-[#3B170B] flex items-center justify-center cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -105,13 +90,13 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#310300] text-[#EFE0D2] px-5 py-4 border-t border-[#C9AE49]/20 flex flex-col gap-3">
+        <div className="lg:hidden bg-white text-[#3B170B] px-5 py-4 border-t border-[#3B170B]/10 flex flex-col gap-3">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="text-sm font-semibold uppercase tracking-[0.18em] py-1 hover:text-[#C9AE49] transition-colors"
+              className="text-sm font-bold uppercase tracking-[0.14em] py-1.5 hover:text-[#FF6B1A] transition-colors"
             >
               {link.label}
             </a>
