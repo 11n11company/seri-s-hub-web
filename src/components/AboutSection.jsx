@@ -81,8 +81,9 @@ export default function AboutSection() {
 
           <div className="lg:col-span-5 bg-[#6A2810] relative min-h-[360px] overflow-hidden">
             <img
-              src="/images/pastry-assortment.jpg"
+              src="/images/pastry-assortment.webp"
               alt="Seri's Hub Artisan Patisserie Craft"
+              loading="lazy"
               className="w-full h-full object-cover"
             />
             <div className="absolute bottom-6 left-6 right-6 bg-[#310300]/90 text-[#EFE0D2] p-5 border-l-4 border-[#C9AE49]">

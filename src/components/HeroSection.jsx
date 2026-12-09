@@ -63,7 +63,7 @@ export default function HeroSection({ onOpenSearch }) {
           className="lg:col-span-4 flex items-center justify-center relative py-4 lg:py-0"
         >
           <img
-            src="/images/hero-dessert.png"
+            src="/images/hero-dessert.webp"
             alt="Seri's Hub Signature Chocolate-Filled Butter Cookie"
             className="w-[270px] sm:w-[340px] lg:w-[400px] xl:w-[440px] h-auto object-contain drop-shadow-[0_28px_40px_rgba(49,3,0,0.45)]"
           />

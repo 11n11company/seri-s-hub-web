@@ -28,13 +28,15 @@ export default function OurCollection({ onSelectProduct }) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Menu categories">
             {COLLECTION_CATEGORIES.map((cat) => {
               const active = activeCategory === cat;
               return (
                 <button
                   key={cat}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setActiveCategory(cat)}
                   className={`px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-bold border transition-colors cursor-pointer ${
                     active
@@ -52,7 +54,6 @@ export default function OurCollection({ onSelectProduct }) {
         {/* Asymmetrical Editorial Grid */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-6">
           {filtered.map((item, idx) => {
-            // Asymmetrical rhythm: every 1st and 6th item spans 7 cols on md/lg, paired with 5 cols, or 4/4/4
             const pattern = idx % 5;
             const spanClass =
               pattern === 0
@@ -74,10 +75,12 @@ export default function OurCollection({ onSelectProduct }) {
                 className={`${spanClass} border border-[#310300]/20 flex flex-col justify-between group overflow-hidden`}
               >
                 <div>
-                  {/* Top Image Panel */}
-                  <div
+                  {/* Top Image Panel (Accessible Button Trigger) */}
+                  <button
+                    type="button"
                     onClick={() => onSelectProduct(item)}
-                    className={`relative cursor-pointer overflow-hidden flex items-center justify-center ${
+                    aria-label={`View details for ${item.name}`}
+                    className={`w-full relative cursor-pointer overflow-hidden flex items-center justify-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2309] ${
                       pattern === 0 ? 'h-72 sm:h-80' : 'h-60 sm:h-64'
                     }`}
                     style={{ backgroundColor: isDark ? '#310300' : item.bg }}
@@ -102,18 +105,13 @@ export default function OurCollection({ onSelectProduct }) {
                       {item.category}
                     </span>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectProduct(item);
-                      }}
-                      aria-label={`View details for ${item.name}`}
-                      className="absolute bottom-4 right-4 w-9 h-9 bg-[#EFE0D2] text-[#310300] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-4 right-4 w-9 h-9 bg-[#EFE0D2] text-[#310300] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <Eye className="w-4 h-4" />
-                    </button>
-                  </div>
+                    </span>
+                  </button>
 
                   {/* Content */}
                   <div className="p-6 sm:p-7">
@@ -121,11 +119,14 @@ export default function OurCollection({ onSelectProduct }) {
                       <span>{item.tag}</span>
                       <span>{item.weight}</span>
                     </div>
-                    <h3
-                      onClick={() => onSelectProduct(item)}
-                      className="mt-2 font-condensed text-3xl sm:text-4xl uppercase leading-none cursor-pointer hover:text-[#FF2309] transition-colors"
-                    >
-                      {item.name}
+                    <h3 className="mt-2 font-condensed text-3xl sm:text-4xl uppercase leading-none">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProduct(item)}
+                        className="text-left cursor-pointer hover:text-[#FF2309] transition-colors focus:outline-none focus-visible:underline"
+                      >
+                        {item.name}
+                      </button>
                     </h3>
                     <p
                       className={`mt-2.5 text-sm leading-relaxed ${

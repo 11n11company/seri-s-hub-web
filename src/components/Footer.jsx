@@ -49,7 +49,9 @@ export default function Footer() {
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="#home"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="w-9 h-9 border border-[#EFE0D2]/25 flex items-center justify-center hover:bg-[#FF2309] hover:border-[#FF2309] hover:text-white transition-colors"
               >
@@ -99,9 +101,15 @@ export default function Footer() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Phone className="w-4 h-4 text-[#FFC69F] shrink-0 mt-0.5" />
-                  <span>+91 98470 23410</span>
+                  <a href="tel:+919847023410" className="hover:text-[#FFC69F] transition-colors">
+                    +91 98470 23410
+                  </a>
                 </li>
-                <li className="pt-1 text-white font-medium">hello@serishub.com</li>
+                <li className="pt-1 text-white font-medium">
+                  <a href="mailto:hello@serishub.com" className="hover:text-[#FFC69F] transition-colors">
+                    hello@serishub.com
+                  </a>
+                </li>
                 <li className="text-xs text-[#EFE0D2]/60">
                   48-hour notice for bespoke multi-tier cakes.
                 </li>

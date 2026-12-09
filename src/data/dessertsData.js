@@ -26,7 +26,7 @@ export const MENU_ITEMS = [
     description:
       'Three layers of moist single-origin cocoa sponge drenched in warm 70% dark chocolate ganache.',
     ingredients: '70% Belgian dark chocolate, cultured butter, organic cocoa, Madagascar vanilla',
-    image: '/images/chocolate-fudge-cake.jpg',
+    image: '/images/chocolate-fudge-cake.webp',
     bg: '#EFE0D2',
   },
   {
@@ -39,7 +39,7 @@ export const MENU_ITEMS = [
     description:
       'Two-tier Swiss meringue buttercream cake crowned with a dramatic dark chocolate drip.',
     ingredients: 'Swiss meringue buttercream, Belgian chocolate ganache, vanilla bean sponge',
-    image: '/images/celebration-cake.jpg',
+    image: '/images/celebration-cake.webp',
     bg: '#EFE0D2',
   },
   {
@@ -52,7 +52,7 @@ export const MENU_ITEMS = [
     description:
       'Dense, crackle-top dark chocolate brownies finished with Maldon sea salt flakes and espresso.',
     ingredients: 'Dark couverture chocolate, Arabica espresso, brown butter, Maldon sea salt',
-    image: '/images/brownie-stack.jpg',
+    image: '/images/brownie-stack.webp',
     bg: '#FFC69F',
   },
   {
@@ -65,7 +65,7 @@ export const MENU_ITEMS = [
     description:
       'Piedmont hazelnut praline swirled into our signature 70% dark chocolate brownie batter.',
     ingredients: 'Roasted hazelnuts, 70% dark chocolate, caramelized sugar, cultured butter',
-    image: '/images/brownie-stack.jpg',
+    image: '/images/brownie-stack.webp',
     bg: '#EFE0D2',
   },
   {
@@ -78,7 +78,7 @@ export const MENU_ITEMS = [
     description:
       'Savoiardi ladyfingers soaked in freshly pulled Arabica espresso, layered with whipped mascarpone and cocoa.',
     ingredients: 'Mascarpone cheese, freshly brewed espresso, ladyfingers, Dutch cocoa',
-    image: '/images/tiramisu-classic.jpg',
+    image: '/images/tiramisu-classic.webp',
     bg: '#EFE0D2',
   },
   {
@@ -91,7 +91,7 @@ export const MENU_ITEMS = [
     description:
       'Velvety dark-chocolate mascarpone mousse layered over coffee-kissed sponge and cocoa nibs.',
     ingredients: 'Mascarpone, 70% dark chocolate, Arabica roast, toasted cacao nibs',
-    image: '/images/tiramisu-chocolate.jpg',
+    image: '/images/tiramisu-chocolate.webp',
     bg: '#FFC69F',
   },
   {
@@ -104,7 +104,7 @@ export const MENU_ITEMS = [
     description:
       'Crisp French butter shortbread cookies cradling thick, slow-dripping dark chocolate fudge.',
     ingredients: 'French cultured butter, dark chocolate praline, sea salt, stone-milled flour',
-    image: '/images/hero-dessert.png',
+    image: '/images/hero-dessert.webp',
     bg: '#310300',
     isCutout: true,
   },
@@ -118,7 +118,7 @@ export const MENU_ITEMS = [
     description:
       'Dark cocoa-enrobed sablé cookie bursting with whipped Madagascar vanilla bean cream.',
     ingredients: 'Dutch-processed cocoa, vanilla bean mascarpone, roasted cacao nibs',
-    image: '/images/choco-drip-cookie.png',
+    image: '/images/choco-drip-cookie.webp',
     bg: '#EFE0D2',
     isCutout: true,
   },
@@ -132,7 +132,7 @@ export const MENU_ITEMS = [
     description:
       'Double-shot Malabar Arabica espresso poured over chilled milk and house condensed cream.',
     ingredients: 'Single-estate Arabica espresso, chilled milk, condensed sweet cream',
-    image: '/images/spanish-iced-latte.jpg',
+    image: '/images/spanish-iced-latte.webp',
     bg: '#EFE0D2',
   },
   {
@@ -145,7 +145,7 @@ export const MENU_ITEMS = [
     description:
       'Rich espresso folded into melted 70% Belgian dark chocolate and steamed velvety milk.',
     ingredients: 'Double espresso, 70% dark chocolate ganache, steamed micro-foam',
-    image: '/images/belgian-dark-mocha.jpg',
+    image: '/images/belgian-dark-mocha.webp',
     bg: '#FFC69F',
   },
   {
@@ -158,7 +158,7 @@ export const MENU_ITEMS = [
     description:
       'Assam loose-leaf black tea simmered with crushed green cardamom, ginger, and cinnamon.',
     ingredients: 'Assam CTC & whole leaf, green cardamom, fresh ginger, Ceylon cinnamon',
-    image: '/images/masala-spiced-chai.jpg',
+    image: '/images/masala-spiced-chai.webp',
     bg: '#EFE0D2',
   },
   {
@@ -171,7 +171,7 @@ export const MENU_ITEMS = [
     description:
       'Cold-brewed botanical hibiscus and Nilgiri tea infused with ripe peach nectar.',
     ingredients: 'Nilgiri black tea, hibiscus petals, peach puree, raw cane syrup',
-    image: '/images/peach-iced-tea.jpg',
+    image: '/images/peach-iced-tea.webp',
     bg: '#FFC69F',
   },
 ];

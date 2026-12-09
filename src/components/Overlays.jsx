@@ -1,9 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Search } from 'lucide-react';
 import { MENU_ITEMS, formatINR } from '../data/dessertsData';
 
 export function SearchModal({ isOpen, onClose, onSelectProduct }) {
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const q = query.trim().toLowerCase();
@@ -16,6 +26,9 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search menu"
       className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4 bg-[#310300]/70 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -46,7 +59,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
         <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#310300]/15 bg-[#EFE0D2]">
           {results.length === 0 ? (
             <div className="p-8 text-center text-sm text-[#6A2810]">
-              No desserts matched &ldquo;{query}&rdquo;. Try Cakes, Brownies, or Cookies.
+              No desserts matched &ldquo;{query}&rdquo;. Try Cakes, Brownies, Tiramisu, Cookies, Coffee, or Tea.
             </div>
           ) : (
             results.map((item) => (
@@ -88,10 +101,22 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }) {
 }
 
 export function ProductDetailModal({ product, onClose }) {
+  useEffect(() => {
+    if (!product) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [product, onClose]);
+
   if (!product) return null;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={product.name}
       className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6 bg-[#310300]/75 backdrop-blur-xs"
       onClick={onClose}
     >

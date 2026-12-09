@@ -8,6 +8,7 @@
     --brown: #6A2810;
     --warm-brown: #A95329;
     --cream: #EFE0D2;
+    --off-white: #FAF6F0;
     --muted-gold: #C9AE49;
     --caramel: #C89F72;
   }
@@ -27,24 +28,15 @@
 }
 
 .font-editorial {
-  font-family: 'Six Caps', 'Bebas Neue', 'Anton', sans-serif;
+  font-family: 'Six Caps', 'Bebas Neue', sans-serif;
   letter-spacing: 0.015em;
   line-height: 0.84;
 }
 
 .font-condensed {
-  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  font-family: 'Bebas Neue', sans-serif;
   letter-spacing: 0.02em;
   line-height: 0.9;
-}
-
-.font-anton {
-  font-family: 'Anton', 'Bebas Neue', sans-serif;
-  line-height: 0.92;
-}
-
-.font-serif-display {
-  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .writing-vertical-rl {
