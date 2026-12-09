@@ -71,7 +71,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
 
           <a
             href="#collection"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FDDD22] text-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors"
           >
             Our Menu
           </a>

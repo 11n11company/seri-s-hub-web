@@ -147,7 +147,7 @@ export default function OurCollection({ onSelectProduct }) {
                 <button
                   type="button"
                   onClick={() => onSelectProduct(featured)}
-                  className="px-7 py-3.5 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors cursor-pointer inline-flex items-center gap-2"
+                  className="px-7 py-3.5 rounded-full bg-[#FDDD22] text-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors cursor-pointer inline-flex items-center gap-2"
                 >
                   View Details
                   <ArrowRight className="w-4 h-4" />
@@ -235,7 +235,7 @@ export default function OurCollection({ onSelectProduct }) {
                   <button
                     type="button"
                     onClick={() => onSelectProduct(item)}
-                    className="px-5 py-2.5 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-5 py-2.5 rounded-full bg-[#FDDD22] text-[#3B170B] text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors cursor-pointer inline-flex items-center gap-1.5"
                   >
                     View Details
                     <ArrowRight className="w-3.5 h-3.5" />

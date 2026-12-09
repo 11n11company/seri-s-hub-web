@@ -69,7 +69,7 @@ export default function HeroSection({ onOpenSearch }) {
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <a
                   href="#collection"
-                  className="px-8 py-3.5 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-sm font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors shadow-xs"
+                  className="px-8 py-3.5 rounded-full bg-[#FDDD22] text-[#3B170B] text-sm font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors shadow-xs"
                 >
                   Explore Menu
                 </a>

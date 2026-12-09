@@ -192,7 +192,7 @@ export function ProductDetailModal({ product, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-3 rounded-full bg-[#FDDD22] text-[#3B170B] border-2 border-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors cursor-pointer"
+              className="px-6 py-3 rounded-full bg-[#FDDD22] text-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors cursor-pointer"
             >
               Close
             </button>
