@@ -92,7 +92,7 @@ function CornerFlourish({ className = '' }) {
       viewBox="0 0 80 80"
       fill="none"
       aria-hidden="true"
-      className={`pointer-events-none w-12 h-12 text-[#6B4015]/45 ${className}`}
+      className={`pointer-events-none w-9 h-9 sm:w-12 sm:h-12 text-[#6B4015]/45 ${className}`}
     >
       <path
         d="M8 72 C12 44, 24 22, 68 10 M16 58 C28 54, 34 42, 30 30 M32 40 C46 42, 56 32, 60 20"
@@ -109,7 +109,7 @@ function CornerFlourish({ className = '' }) {
 function SheetSketch({ type }) {
   if (type === 'whisk') {
     return (
-      <svg viewBox="0 0 120 44" fill="none" aria-hidden="true" className="w-24 h-9 text-[#5A270C]/70 mx-auto">
+      <svg viewBox="0 0 120 44" fill="none" aria-hidden="true" className="w-20 sm:w-24 h-8 sm:h-9 text-[#5A270C]/70 mx-auto">
         <path d="M26 24 C26 36, 56 36, 56 24 Z" stroke="currentColor" strokeWidth="2" />
         <path d="M18 10 L36 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <ellipse cx="76" cy="28" rx="7" ry="5" stroke="currentColor" strokeWidth="1.8" />
@@ -119,7 +119,7 @@ function SheetSketch({ type }) {
   }
   if (type === 'cupcake') {
     return (
-      <svg viewBox="0 0 64 44" fill="none" aria-hidden="true" className="w-12 h-9 text-[#5A270C]/70 mx-auto">
+      <svg viewBox="0 0 64 44" fill="none" aria-hidden="true" className="w-11 sm:w-12 h-8 sm:h-9 text-[#5A270C]/70 mx-auto">
         <path d="M18 22 L22 38 H42 L46 22 Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
         <path d="M16 22 C16 12, 48 12, 48 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <circle cx="32" cy="10" r="3" stroke="currentColor" strokeWidth="1.8" />
@@ -127,7 +127,7 @@ function SheetSketch({ type }) {
     );
   }
   return (
-    <svg viewBox="0 0 80 44" fill="none" aria-hidden="true" className="w-16 h-9 text-[#5A270C]/70 mx-auto">
+    <svg viewBox="0 0 80 44" fill="none" aria-hidden="true" className="w-14 sm:w-16 h-8 sm:h-9 text-[#5A270C]/70 mx-auto">
       <path d="M16 20 H64 V34 H16 Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
       <path d="M16 26 C26 30, 34 23, 44 26 C54 29, 58 24, 64 26" stroke="currentColor" strokeWidth="1.8" />
       <line x1="12" y1="36" x2="68" y2="36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -136,7 +136,10 @@ function SheetSketch({ type }) {
 }
 
 export default function AboutSection() {
-  const [activeSheet, setActiveSheet] = useState(0);
+  const [selectedSheet, setSelectedSheet] = useState(0);
+  const [hoveredSheet, setHoveredSheet] = useState(null);
+
+  const frontSheet = hoveredSheet !== null ? hoveredSheet : selectedSheet;
 
   return (
     <section
@@ -197,8 +200,8 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Stacked / Fanned Old Parchment Story Pages (Hover to Bring to Top) */}
-        <div className="py-4">
+        {/* Unified Responsive Fanned Vintage Parchment Story Stack (Desktop + Mobile) */}
+        <div className="py-2 sm:py-4">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
               Hover or tap any page to bring it to the front
@@ -208,9 +211,9 @@ export default function AboutSection() {
                 <button
                   key={s.id}
                   type="button"
-                  onClick={() => setActiveSheet(i)}
+                  onClick={() => setSelectedSheet(i)}
                   className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                    activeSheet === i
+                    frontSheet === i
                       ? 'bg-[#431707] text-[#FFD21C]'
                       : 'bg-white text-[#431707] border border-[#431707]/15 hover:bg-[#FFD21C]'
                   }`}
@@ -221,32 +224,40 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Desktop Fanned Vintage Parchment Stack */}
-          <div className="hidden lg:flex items-center justify-center relative min-h-[590px] py-6">
-            <div className="relative flex items-center justify-center w-full max-w-[1260px]">
+          {/* Fanned Vintage Parchment Stack (Works on both Mobile & Desktop) */}
+          <div className="flex items-center justify-center relative min-h-[470px] sm:min-h-[540px] lg:min-h-[590px] py-4 sm:py-6 overflow-x-clip">
+            <div
+              className="relative flex items-center justify-center w-full max-w-[1260px]"
+              onMouseLeave={() => setHoveredSheet(null)}
+            >
               {STORY_SHEETS.map((sheet, idx) => {
-                const isActive = activeSheet === idx;
-                const zIndex = isActive ? 40 : 20 - idx;
+                const isFront = frontSheet === idx;
+                const zIndex = isFront ? 40 : 20 - idx;
                 return (
                   <motion.article
                     key={sheet.id}
-                    onMouseEnter={() => setActiveSheet(idx)}
-                    onClick={() => setActiveSheet(idx)}
-                    onFocus={() => setActiveSheet(idx)}
+                    onMouseEnter={() => setHoveredSheet(idx)}
+                    onMouseLeave={() => setHoveredSheet(null)}
+                    onClick={() => setSelectedSheet(idx)}
+                    onFocus={() => setHoveredSheet(idx)}
+                    onBlur={() => setHoveredSheet(null)}
                     tabIndex={0}
                     animate={{
-                      rotate: isActive ? 0 : sheet.rotate,
-                      y: isActive ? -22 : idx * 4,
-                      scale: isActive ? 1.03 : 0.97,
+                      rotate: isFront ? 0 : sheet.rotate,
+                      y: isFront ? -18 : idx * 4,
+                      scale: isFront ? 1.03 : 0.96,
                     }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                     style={{
                       zIndex,
-                      marginLeft: idx === 0 ? 0 : '-185px',
                       background:
                         'radial-gradient(circle at 50% 45%, #FBF0D9 0%, #F2D8A7 68%, #DFB674 100%)',
                     }}
-                    className="relative w-[380px] xl:w-[410px] min-h-[530px] shrink-0 rounded-[8px] border border-[#9B6E32]/60 shadow-[0_18px_36px_rgba(49,14,5,0.22)] p-7 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21C]"
+                    className={`relative w-[235px] sm:w-[310px] lg:w-[380px] xl:w-[410px] min-h-[430px] sm:min-h-[490px] lg:min-h-[530px] shrink-0 rounded-[8px] border border-[#9B6E32]/60 shadow-[0_16px_32px_rgba(49,14,5,0.22)] p-4 sm:p-6 lg:p-7 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21C] ${
+                      idx === 0
+                        ? ''
+                        : '-ml-[212px] sm:-ml-[240px] lg:-ml-[185px]'
+                    }`}
                   >
                     {/* Paperclip on First Sheet */}
                     {idx === 0 && (
@@ -254,7 +265,7 @@ export default function AboutSection() {
                         viewBox="0 0 32 64"
                         fill="none"
                         aria-hidden="true"
-                        className="w-7 h-12 text-[#7A4B1E]/75 absolute -top-4 left-6 pointer-events-none"
+                        className="w-5 h-10 sm:w-7 sm:h-12 text-[#7A4B1E]/75 absolute -top-3 sm:-top-4 left-4 sm:left-6 pointer-events-none"
                       >
                         <path
                           d="M10 16 V44 C10 52, 22 52, 22 44 V12 C22 4, 8 4, 8 12 V38 C8 43, 16 43, 16 38 V16"
@@ -265,14 +276,14 @@ export default function AboutSection() {
                       </svg>
                     )}
 
-                    <CornerFlourish className="absolute top-2.5 left-2.5" />
-                    <CornerFlourish className="absolute top-2.5 right-2.5 -scale-x-100" />
-                    <CornerFlourish className="absolute bottom-2.5 left-2.5 -scale-y-100" />
-                    <CornerFlourish className="absolute bottom-2.5 right-2.5 -scale-x-100 -scale-y-100" />
+                    <CornerFlourish className="absolute top-2 left-2" />
+                    <CornerFlourish className="absolute top-2 right-2 -scale-x-100" />
+                    <CornerFlourish className="absolute bottom-2 left-2 -scale-y-100" />
+                    <CornerFlourish className="absolute bottom-2 right-2 -scale-x-100 -scale-y-100" />
 
-                    <div className="relative z-10 text-center space-y-3">
+                    <div className="relative z-10 text-center space-y-2 sm:space-y-3">
                       {sheet.showLogo && (
-                        <div className="w-16 h-16 mx-auto bg-white/80 rounded-full p-1 flex items-center justify-center overflow-hidden border border-[#9B6E32]/40">
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto bg-white/80 rounded-full p-1 flex items-center justify-center overflow-hidden border border-[#9B6E32]/40">
                           <img
                             src="/images/seris-logo.png"
                             alt="Seri's Hub"
@@ -281,91 +292,34 @@ export default function AboutSection() {
                         </div>
                       )}
 
-                      <span className="inline-block bg-[#5A270C] text-[#FBF0D9] text-[10px] uppercase tracking-[0.2em] font-bold px-3.5 py-1 rounded-sm">
+                      <span className="inline-block bg-[#5A270C] text-[#FBF0D9] text-[9px] sm:text-[10px] uppercase tracking-[0.18em] font-bold px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-sm">
                         {sheet.ribbon}
                       </span>
 
-                      <h3 className="font-handwritten-ink font-bold text-2xl xl:text-[26px] text-[#431707] leading-tight">
+                      <h3 className="font-handwritten-ink font-bold text-lg sm:text-2xl xl:text-[26px] text-[#431707] leading-tight">
                         {sheet.title}
                       </h3>
 
                       {sheet.subtitle && (
-                        <p className="font-handwritten text-xl text-[#6A331C] bg-[#DFB674]/40 px-2 py-0.5 rounded-sm">
+                        <p className="font-handwritten text-base sm:text-xl text-[#6A331C] bg-[#DFB674]/40 px-2 py-0.5 rounded-sm">
                           {sheet.subtitle}
                         </p>
                       )}
 
-                      <div className="space-y-2 text-left font-handwritten-ink text-[13.5px] text-[#431707]/90 leading-snug pt-1">
+                      <div className="space-y-1.5 sm:space-y-2 text-left font-handwritten-ink text-[11.5px] sm:text-[13px] lg:text-[13.5px] text-[#431707]/90 leading-snug pt-0.5">
                         {sheet.paragraphs.map((p) => (
                           <p key={p}>{p}</p>
                         ))}
                       </div>
                     </div>
 
-                    <div className="relative z-10 pt-3">
+                    <div className="relative z-10 pt-2 sm:pt-3">
                       <SheetSketch type={sheet.sketch} />
                     </div>
                   </motion.article>
                 );
               })}
             </div>
-          </div>
-
-          {/* Mobile & Tablet Single-Top Parchment Sheet View */}
-          <div className="lg:hidden">
-            {(() => {
-              const sheet = STORY_SHEETS[activeSheet];
-              return (
-                <article
-                  style={{
-                    background:
-                      'radial-gradient(circle at 50% 45%, #FBF0D9 0%, #F2D8A7 68%, #DFB674 100%)',
-                  }}
-                  className="relative rounded-[10px] border border-[#9B6E32]/60 shadow-[0_14px_30px_rgba(49,14,5,0.2)] p-7 sm:p-9 flex flex-col justify-between min-h-[440px]"
-                >
-                  <CornerFlourish className="absolute top-2.5 left-2.5" />
-                  <CornerFlourish className="absolute top-2.5 right-2.5 -scale-x-100" />
-                  <CornerFlourish className="absolute bottom-2.5 left-2.5 -scale-y-100" />
-                  <CornerFlourish className="absolute bottom-2.5 right-2.5 -scale-x-100 -scale-y-100" />
-
-                  <div className="relative z-10 text-center space-y-3">
-                    {sheet.showLogo && (
-                      <div className="w-16 h-16 mx-auto bg-white/80 rounded-full p-1 flex items-center justify-center overflow-hidden border border-[#9B6E32]/40">
-                        <img
-                          src="/images/seris-logo.png"
-                          alt="Seri's Hub"
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                    )}
-
-                    <span className="inline-block bg-[#5A270C] text-[#FBF0D9] text-[10px] uppercase tracking-[0.2em] font-bold px-3.5 py-1 rounded-sm">
-                      {sheet.ribbon}
-                    </span>
-
-                    <h3 className="font-handwritten-ink font-bold text-2xl sm:text-3xl text-[#431707] leading-tight">
-                      {sheet.title}
-                    </h3>
-
-                    {sheet.subtitle && (
-                      <p className="font-handwritten text-xl text-[#6A331C] bg-[#DFB674]/40 px-2 py-0.5 rounded-sm">
-                        {sheet.subtitle}
-                      </p>
-                    )}
-
-                    <div className="space-y-2.5 text-left font-handwritten-ink text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
-                      {sheet.paragraphs.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 pt-4">
-                    <SheetSketch type={sheet.sketch} />
-                  </div>
-                </article>
-              );
-            })()}
           </div>
         </div>
 
