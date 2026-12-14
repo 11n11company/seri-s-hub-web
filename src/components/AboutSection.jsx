@@ -2,36 +2,13 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const STORY_CHAPTERS = [
-  {
-    year: '2014',
-    title: 'Where Passion Began',
-    image: '/images/story-2014.webp',
-    alt: 'Sifted flour, whisk, and fresh farm eggs from our 2014 beginnings',
-    body: "SERI'S HUB began with Sareena and her love for home-baked cakes and classes, supported every step of the way by her friends Fathima and Rubeena.",
-  },
-  {
-    year: '2018',
-    title: 'Home Kitchen Roots',
-    image: '/images/story-2018.webp',
-    alt: 'Handcrafting celebration cakes in Kottakkal in 2018',
-    body: 'Returning to Kerala, Sareena brought her craft home to Kottakkal—building lasting trust with every celebration cake baked from scratch.',
-  },
-  {
-    year: '2026',
-    title: 'Our Dedicated Atelier',
-    image: '/images/story-2026-atelier.webp',
-    alt: "Seri's Hub Atelier storefront in Kottakkal",
-    body: 'Sareena, Fathima, and Rubeena united to open a dedicated dessert and cake space rooted in warmth, friendship, and homemade care.',
-  },
-  {
-    year: '2026',
-    title: 'Collaboration with 8It Cafe',
-    image: '/images/story-2026-8it.webp',
-    alt: "Seri's Hub x 8It Cafe collaboration",
-    body: "A new collaboration bringing Seri's Hub desserts and cakes to the 8It Cafe experience.",
-  },
-];
+const COLLABORATION = {
+  year: '2026',
+  title: 'Collaboration with 8It Cafe',
+  image: '/images/story-2026-8it.webp',
+  alt: "Seri's Hub x 8It Cafe collaboration",
+  body: "A new collaboration bringing Seri's Hub desserts and cakes to the 8It Cafe experience.",
+};
 
 const PHILOSOPHY = [
   {
@@ -402,50 +379,45 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Horizontal Story Timeline (2014 -> 2018 -> 2026 -> 2026 8It Cafe) */}
-        <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#431707]/10 shadow-sm px-6 sm:px-10 lg:px-14 py-6 sm:py-10">
-          <div className="divide-y divide-[#431707]/10">
-            {STORY_CHAPTERS.map((ch, idx) => (
-              <motion.article
-                key={`${ch.year}-${ch.title}`}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center"
-              >
-                {/* Left Photo */}
-                <div className="md:col-span-4 lg:col-span-3">
-                  <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-[#F2D9C2] shadow-xs">
-                    <img
-                      src={ch.image}
-                      alt={ch.alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
+        {/* Collaboration Section (8It Cafe) */}
+        <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#431707]/10 shadow-sm px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+          <motion.article
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4 }}
+            className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center"
+          >
+            {/* Left Photo */}
+            <div className="md:col-span-4 lg:col-span-3">
+              <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-[#F2D9C2] shadow-xs">
+                <img
+                  src={COLLABORATION.image}
+                  alt={COLLABORATION.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
 
-                {/* Middle Yellow Pill + Year */}
-                <div className="md:col-span-3 lg:col-span-2 flex md:flex-col items-center md:items-start gap-4 md:gap-2 md:border-r md:border-[#431707]/15 md:pr-6">
-                  <span className="w-10 h-1.5 rounded-full bg-[#FFD21C] block" />
-                  <span className="font-heading-rounded font-extrabold text-3xl sm:text-4xl text-[#431707] leading-none">
-                    {ch.year}
-                  </span>
-                </div>
+            {/* Middle Yellow Pill + Year */}
+            <div className="md:col-span-3 lg:col-span-2 flex md:flex-col items-center md:items-start gap-4 md:gap-2 md:border-r md:border-[#431707]/15 md:pr-6">
+              <span className="w-10 h-1.5 rounded-full bg-[#FFD21C] block" />
+              <span className="font-heading-rounded font-extrabold text-3xl sm:text-4xl text-[#431707] leading-none">
+                {COLLABORATION.year}
+              </span>
+            </div>
 
-                {/* Right Title & Description */}
-                <div className="md:col-span-5 lg:col-span-7">
-                  <h3 className="font-heading-rounded font-bold text-2xl sm:text-[26px] text-[#431707] leading-tight">
-                    {ch.title}
-                  </h3>
-                  <p className="mt-2 text-sm sm:text-[15px] text-[#431707]/80 leading-relaxed max-w-2xl">
-                    {ch.body}
-                  </p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+            {/* Right Title & Description */}
+            <div className="md:col-span-5 lg:col-span-7">
+              <h3 className="font-heading-rounded font-bold text-2xl sm:text-[26px] text-[#431707] leading-tight">
+                {COLLABORATION.title}
+              </h3>
+              <p className="mt-2 text-sm sm:text-[15px] text-[#431707]/80 leading-relaxed max-w-2xl">
+                {COLLABORATION.body}
+              </p>
+            </div>
+          </motion.article>
 
           {/* Bottom Collaboration Lockup: Seri's Hub x 8It */}
           <div className="mt-6 pt-8 border-t border-[#431707]/10 flex items-center justify-center gap-6 sm:gap-10">
