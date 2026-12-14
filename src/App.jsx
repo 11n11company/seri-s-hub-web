@@ -33,10 +33,9 @@ export default function App() {
         </div>
       )}
 
-      {/* 1. Hero Section + Category Strip + Artisanal Bakery Intro */}
+      {/* 1. Hero Section */}
       <HeroSection
         onOpenSearch={() => setSearchOpen(true)}
-        activeCategory={activeCategory}
         onSelectCategory={setActiveCategory}
       />
 
