@@ -33,6 +33,10 @@
   font-family: 'Caveat', cursive;
 }
 
+.font-handwritten-ink {
+  font-family: 'Kalam', 'Caveat', cursive;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const PHILOSOPHY = [
   {
@@ -17,72 +16,73 @@ const PHILOSOPHY = [
   },
 ];
 
-const BOOK_PAGES = [
+const STORY_SHEETS = [
   {
-    id: 'page-1',
-    num: '01',
-    eyebrow: 'Chapter I • 2014, Jeddah',
-    heading: 'OUR STORY',
+    id: 'sheet-1',
+    ribbon: '2014 • JEDDAH',
+    title: 'OUR STORY',
     subtitle: 'A journey of passion, friendship and homemade goodness.',
+    showLogo: true,
+    sketch: 'whisk',
+    rotate: -2.5,
     paragraphs: [
       'Every brand has a story. Some begin with a business plan, while others grow from a passion that slowly becomes a dream.',
       'The story of SERIS.HUB began in 2014, in Jeddah, Saudi Arabia, with Sareena and her passion for baking.',
-      'What started as a personal interest soon grew into a homemade cake business. Sareena began creating cakes, exploring new flavours and sharing her baking skills with others through baking classes. Her dedication and enthusiasm gradually helped her turn a passion into something more meaningful.',
-      'Throughout this journey, her friends Fathima and Rubeena stood by her, offering their encouragement and support. Their friendship became an important part of the journey as Sareena continued to develop her skills and grow her business.',
+      'What started as a personal interest soon grew into a homemade cake business. Sareena began creating cakes, exploring new flavours and sharing her baking skills with others through baking classes.',
+      'Throughout this journey, her friends Fathima and Rubeena stood by her, offering their encouragement and support as she continued to grow her business.',
     ],
   },
   {
-    id: 'page-2',
-    num: '02',
-    eyebrow: 'Chapter II • 2018, Kerala',
-    heading: 'A NEW CHAPTER IN KOTTAKKAL',
+    id: 'sheet-2',
+    ribbon: '2018 • KOTTAKKAL',
+    title: 'A NEW CHAPTER IN KOTTAKKAL',
+    sketch: 'cake',
+    rotate: -0.8,
     paragraphs: [
       'In 2018, after returning to Kerala, Sareena brought her baking journey back home to Kottakkal.',
-      'Starting from her own kitchen, she continued her homemade cake business, preparing cakes for customers and building connections through every order. With patience, dedication and a commitment to quality, what began as a small home-based venture continued to grow.',
+      'Starting from her own kitchen, she continued her homemade cake business, preparing cakes for customers and building connections through every order.',
+      'With patience, dedication and a commitment to quality, what began as a small home-based venture continued to grow.',
       'Every cake carried the care of homemade preparation and the experience she had gained over the years.',
     ],
   },
   {
-    id: 'page-3',
-    num: '03',
-    eyebrow: 'Chapter III • 2026, SERIS.HUB',
-    heading: 'FROM A HOME KITCHEN TO A PLACE OF OUR OWN',
+    id: 'sheet-3',
+    ribbon: '2026 • SERIS.HUB',
+    title: 'FROM A HOME KITCHEN TO A PLACE OF OUR OWN',
+    sketch: 'atelier',
+    rotate: 1,
     paragraphs: [
       'Years passed, experiences grew, and a new dream began to take shape.',
       'In 2026, Sareena, Fathima and Rubeena came together with a vision to take this journey one step further — transforming the homemade cake and dessert business into a dedicated space in Kottakkal.',
-      'And that is how SERIS.HUB came to life.',
-      'It is a new chapter built upon years of experience, the strength of friendship and the desire to bring homemade cakes and desserts closer to people.',
-      'While the business is growing into a new space, the heart of what we do remains connected to our beginnings: creating quality cakes and desserts with the care and attention of homemade preparation.',
+      'And that is how SERIS.HUB came to life. It is a new chapter built upon years of experience, the strength of friendship and the desire to bring homemade cakes and desserts closer to people.',
+      'While the business is growing into a new space, the heart of what we do remains connected to our beginnings: creating quality cakes and desserts with homemade care.',
     ],
   },
   {
-    id: 'page-4',
-    num: '04',
-    eyebrow: 'Chapter IV • Our Promise',
-    heading: 'WHAT WE BELIEVE IN',
+    id: 'sheet-4',
+    ribbon: 'WHAT WE BELIEVE IN',
+    title: 'OUR SIMPLE PHILOSOPHY',
+    sketch: 'cupcake',
+    rotate: 2.2,
     paragraphs: [
       'At SERIS.HUB, we believe that good food should bring happiness without making people spend more than they need to.',
       'Our philosophy is simple: homemade quality, great taste and value for money.',
       'From cakes and brownies to a variety of desserts, we focus on quality ingredients, careful preparation and flavours worth coming back for.',
-      'We want every customer to find something special, whether it is a dessert for an everyday craving, a cake for a celebration or something to share with the people they love.',
       "For us, it is not just about making and selling desserts. It is about creating experiences, building trust and becoming a part of people's little moments of happiness.",
     ],
   },
   {
-    id: 'page-5',
-    num: '05',
-    eyebrow: 'Chapter V • Looking Ahead',
-    heading: 'THE STORY CONTINUES…',
+    id: 'sheet-5',
+    ribbon: 'THE STORY CONTINUES…',
+    title: 'SERIS.HUB',
+    subtitle: 'Homemade goodness. Made to be shared.',
+    sketch: 'cake',
+    rotate: 3.5,
     paragraphs: [
       'From Jeddah in 2014, to a home-based cake business in Kottakkal in 2018, and now to a new beginning in 2026, every chapter has brought us closer to where we are today.',
       "What began with Sareena's passion for baking, supported by friendship, has grown into something bigger.",
       'We are proud of our beginnings, grateful for the journey and excited to welcome everyone into the next chapter.',
     ],
-  },
-  {
-    id: 'page-6',
-    num: '06',
-    isClosingSeal: true,
   },
 ];
 
@@ -92,7 +92,7 @@ function CornerFlourish({ className = '' }) {
       viewBox="0 0 80 80"
       fill="none"
       aria-hidden="true"
-      className={`pointer-events-none w-12 h-12 sm:w-14 sm:h-14 text-[#9B6E32]/30 ${className}`}
+      className={`pointer-events-none w-12 h-12 text-[#6B4015]/45 ${className}`}
     >
       <path
         d="M8 72 C12 44, 24 22, 68 10 M16 58 C28 54, 34 42, 30 30 M32 40 C46 42, 56 32, 60 20"
@@ -102,110 +102,48 @@ function CornerFlourish({ className = '' }) {
       />
       <circle cx="68" cy="10" r="3" fill="currentColor" />
       <circle cx="30" cy="30" r="2.5" fill="currentColor" />
-      <circle cx="60" cy="20" r="2.5" fill="currentColor" />
     </svg>
   );
 }
 
-function BookPage({ page, side = 'left' }) {
-  const isRight = side === 'right';
+function SheetSketch({ type }) {
+  if (type === 'whisk') {
+    return (
+      <svg viewBox="0 0 120 44" fill="none" aria-hidden="true" className="w-24 h-9 text-[#5A270C]/70 mx-auto">
+        <path d="M26 24 C26 36, 56 36, 56 24 Z" stroke="currentColor" strokeWidth="2" />
+        <path d="M18 10 L36 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <ellipse cx="76" cy="28" rx="7" ry="5" stroke="currentColor" strokeWidth="1.8" />
+        <ellipse cx="92" cy="29" rx="6" ry="4.5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+  if (type === 'cupcake') {
+    return (
+      <svg viewBox="0 0 64 44" fill="none" aria-hidden="true" className="w-12 h-9 text-[#5A270C]/70 mx-auto">
+        <path d="M18 22 L22 38 H42 L46 22 Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M16 22 C16 12, 48 12, 48 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="32" cy="10" r="3" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    );
+  }
   return (
-    <div
-      className={`relative p-7 sm:p-9 lg:p-11 min-h-[460px] sm:min-h-[500px] flex flex-col justify-between ${
-        isRight ? '' : 'lg:border-r lg:border-[#9B6E32]/30'
-      }`}
-      style={{
-        background: isRight
-          ? 'linear-gradient(90deg, #E1C28A 0%, #FAF1DD 12%, #F7EAD0 90%, #E7CB97 100%)'
-          : 'linear-gradient(90deg, #E7CB97 0%, #F7EAD0 10%, #FAF1DD 88%, #E1C28A 100%)',
-      }}
-    >
-      <CornerFlourish className={`absolute top-3 ${isRight ? 'right-3 -scale-x-100' : 'left-3'}`} />
-      <CornerFlourish
-        className={`absolute bottom-3 ${isRight ? 'right-3 -scale-x-100 -scale-y-100' : 'left-3 -scale-y-100'}`}
-      />
-
-      {page.isClosingSeal ? (
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-6">
-          <div className="w-28 h-28 bg-white rounded-full p-1.5 flex items-center justify-center overflow-hidden border-2 border-[#9B6E32]/40 shadow-sm">
-            <img
-              src="/images/seris-logo.png"
-              alt="Seri's Hub Seal"
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <h3 className="mt-5 font-heading-rounded font-extrabold text-3xl text-[#431707] tracking-wide">
-            SERIS.HUB
-          </h3>
-          <p className="mt-2 font-handwritten text-2xl sm:text-3xl text-[#6A331C]">
-            Homemade goodness. Made to be shared.
-          </p>
-        </div>
-      ) : (
-        <div className="relative z-10 space-y-3.5 text-[#431707]">
-          <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
-            {page.eyebrow}
-          </span>
-          <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
-            {page.heading}
-          </h3>
-          {page.subtitle && (
-            <p className="font-handwritten text-2xl text-[#6A331C] leading-snug">
-              {page.subtitle}
-            </p>
-          )}
-          <div className="space-y-2.5 text-sm text-[#431707]/90 leading-relaxed pt-1">
-            {page.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <span
-        className={`relative z-10 mt-6 text-[11px] font-bold tracking-widest text-[#7A4B1E]/75 ${
-          isRight ? 'text-right' : ''
-        }`}
-      >
-        {page.num}
-      </span>
-    </div>
+    <svg viewBox="0 0 80 44" fill="none" aria-hidden="true" className="w-16 h-9 text-[#5A270C]/70 mx-auto">
+      <path d="M16 20 H64 V34 H16 Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M16 26 C26 30, 34 23, 44 26 C54 29, 58 24, 64 26" stroke="currentColor" strokeWidth="1.8" />
+      <line x1="12" y1="36" x2="68" y2="36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
 
 export default function AboutSection() {
-  const [[spreadIdx, direction], setSpreadState] = useState([0, 1]);
-  const [[mobilePageIdx, mobileDir], setMobileState] = useState([0, 1]);
-
-  const totalSpreads = BOOK_PAGES.length / 2;
-
-  const paginateSpread = (newDir) => {
-    setSpreadState(([prev]) => [(prev + newDir + totalSpreads) % totalSpreads, newDir]);
-  };
-
-  const paginateMobile = (newDir) => {
-    setMobileState(([prev]) => [
-      (prev + newDir + BOOK_PAGES.length) % BOOK_PAGES.length,
-      newDir,
-    ]);
-  };
-
-  const handleDesktopDragEnd = (_, info) => {
-    if (info.offset.x < -45) paginateSpread(1);
-    else if (info.offset.x > 45) paginateSpread(-1);
-  };
-
-  const handleMobileDragEnd = (_, info) => {
-    if (info.offset.x < -40) paginateMobile(1);
-    else if (info.offset.x > 40) paginateMobile(-1);
-  };
+  const [activeSheet, setActiveSheet] = useState(0);
 
   return (
     <section
       id="about"
       className="w-full bg-[#FFF5EB] text-[#431707] py-12 sm:py-16 lg:py-20"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
         {/* Top Brand Intro Panel */}
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#431707]/10 shadow-sm p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col justify-between">
@@ -259,156 +197,175 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Single Bound Hardcover 3D Page-Flipping Storybook */}
-        <div className="max-w-[960px] mx-auto space-y-5">
-          {/* Desktop Controls */}
-          <div className="hidden lg:flex items-center justify-between gap-4 px-1">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
-              Pages {spreadIdx * 2 + 1} – {spreadIdx * 2 + 2} • Swipe or click to flip pages
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => paginateSpread(-1)}
-                aria-label="Previous story pages"
-                className="w-10 h-10 rounded-full bg-white border border-[#431707]/15 text-[#431707] flex items-center justify-center hover:bg-[#FFD21C] transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => paginateSpread(1)}
-                aria-label="Next story pages"
-                className="w-10 h-10 rounded-full bg-[#FFD21C] text-[#310E05] flex items-center justify-center hover:bg-[#431707] hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+        {/* Stacked / Fanned Old Parchment Story Pages (Hover to Bring to Top) */}
+        <div className="py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
+              Hover or tap any page to bring it to the front
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {STORY_SHEETS.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveSheet(i)}
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    activeSheet === i
+                      ? 'bg-[#431707] text-[#FFD21C]'
+                      : 'bg-white text-[#431707] border border-[#431707]/15 hover:bg-[#FFD21C]'
+                  }`}
+                >
+                  0{i + 1}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Mobile Controls (Single-Page Book) */}
-          <div className="flex lg:hidden items-center justify-between gap-4 px-1">
-            <span className="text-xs uppercase tracking-[0.18em] font-bold text-[#431707]/70">
-              Page {BOOK_PAGES[mobilePageIdx].num} / 0{BOOK_PAGES.length} • Swipe to flip
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => paginateMobile(-1)}
-                aria-label="Previous page"
-                className="w-9 h-9 rounded-full bg-white border border-[#431707]/15 text-[#431707] flex items-center justify-center hover:bg-[#FFD21C] transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => paginateMobile(1)}
-                aria-label="Next page"
-                className="w-9 h-9 rounded-full bg-[#FFD21C] text-[#310E05] flex items-center justify-center hover:bg-[#431707] hover:text-white transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Dark-Chocolate Leather Hardcover Binding */}
-          <div
-            className="relative rounded-[22px] p-3 sm:p-4 lg:p-5 bg-[#431707] shadow-[0_24px_48px_rgba(49,14,5,0.28)] border-2 border-[#310E05]"
-            style={{ perspective: '1800px' }}
-          >
-            <div className="relative rounded-[14px] p-1 sm:p-1.5 bg-[#E6CE9F] border border-[#C9AE49]/50 shadow-inner">
-              <div className="relative rounded-[10px] bg-[#D8BC88] p-[3px] shadow-md">
-                {/* Desktop: 2-Page Open Book Spread */}
-                <div className="hidden lg:block">
-                  <AnimatePresence mode="wait" custom={direction}>
-                    <motion.div
-                      key={`spread-${spreadIdx}`}
-                      custom={direction}
-                      drag="x"
-                      dragConstraints={{ left: 0, right: 0 }}
-                      dragElastic={0.14}
-                      onDragEnd={handleDesktopDragEnd}
-                      initial={{ rotateY: direction > 0 ? 55 : -55, opacity: 0, scale: 0.97 }}
-                      animate={{ rotateY: 0, opacity: 1, scale: 1 }}
-                      exit={{ rotateY: direction > 0 ? -55 : 55, opacity: 0, scale: 0.97 }}
-                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ transformStyle: 'preserve-3d', transformOrigin: 'center center' }}
-                      className="relative grid grid-cols-2 rounded-[8px] overflow-hidden border border-[#9B6E32]/40 bg-[#F6E6C6] cursor-grab active:cursor-grabbing select-none"
-                    >
-                      <div
+          {/* Desktop Fanned Vintage Parchment Stack */}
+          <div className="hidden lg:flex items-center justify-center relative min-h-[590px] py-6">
+            <div className="relative flex items-center justify-center w-full max-w-[1260px]">
+              {STORY_SHEETS.map((sheet, idx) => {
+                const isActive = activeSheet === idx;
+                const zIndex = isActive ? 40 : 20 - idx;
+                return (
+                  <motion.article
+                    key={sheet.id}
+                    onMouseEnter={() => setActiveSheet(idx)}
+                    onClick={() => setActiveSheet(idx)}
+                    onFocus={() => setActiveSheet(idx)}
+                    tabIndex={0}
+                    animate={{
+                      rotate: isActive ? 0 : sheet.rotate,
+                      y: isActive ? -22 : idx * 4,
+                      scale: isActive ? 1.03 : 0.97,
+                    }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                    style={{
+                      zIndex,
+                      marginLeft: idx === 0 ? 0 : '-185px',
+                      background:
+                        'radial-gradient(circle at 50% 45%, #FBF0D9 0%, #F2D8A7 68%, #DFB674 100%)',
+                    }}
+                    className="relative w-[380px] xl:w-[410px] min-h-[530px] shrink-0 rounded-[8px] border border-[#9B6E32]/60 shadow-[0_18px_36px_rgba(49,14,5,0.22)] p-7 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21C]"
+                  >
+                    {/* Paperclip on First Sheet */}
+                    {idx === 0 && (
+                      <svg
+                        viewBox="0 0 32 64"
+                        fill="none"
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-20"
-                        style={{
-                          background:
-                            'linear-gradient(90deg, rgba(67,23,7,0) 0%, rgba(67,23,7,0.16) 45%, rgba(49,14,5,0.28) 50%, rgba(67,23,7,0.16) 55%, rgba(67,23,7,0) 100%)',
-                        }}
-                      />
-                      <BookPage page={BOOK_PAGES[spreadIdx * 2]} side="left" />
-                      <BookPage page={BOOK_PAGES[spreadIdx * 2 + 1]} side="right" />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+                        className="w-7 h-12 text-[#7A4B1E]/75 absolute -top-4 left-6 pointer-events-none"
+                      >
+                        <path
+                          d="M10 16 V44 C10 52, 22 52, 22 44 V12 C22 4, 8 4, 8 12 V38 C8 43, 16 43, 16 38 V16"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    )}
 
-                {/* Mobile & Tablet: Single-Page Flipping Book */}
-                <div className="lg:hidden">
-                  <AnimatePresence mode="wait" custom={mobileDir}>
-                    <motion.div
-                      key={`mob-${mobilePageIdx}`}
-                      custom={mobileDir}
-                      drag="x"
-                      dragConstraints={{ left: 0, right: 0 }}
-                      dragElastic={0.14}
-                      onDragEnd={handleMobileDragEnd}
-                      initial={{ rotateY: mobileDir > 0 ? 60 : -60, opacity: 0, scale: 0.97 }}
-                      animate={{ rotateY: 0, opacity: 1, scale: 1 }}
-                      exit={{ rotateY: mobileDir > 0 ? -60 : 60, opacity: 0, scale: 0.97 }}
-                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ transformStyle: 'preserve-3d', transformOrigin: 'left center' }}
-                      className="rounded-[8px] overflow-hidden border border-[#9B6E32]/40 bg-[#F6E6C6] cursor-grab active:cursor-grabbing select-none"
-                    >
-                      <BookPage page={BOOK_PAGES[mobilePageIdx]} side="right" />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
+                    <CornerFlourish className="absolute top-2.5 left-2.5" />
+                    <CornerFlourish className="absolute top-2.5 right-2.5 -scale-x-100" />
+                    <CornerFlourish className="absolute bottom-2.5 left-2.5 -scale-y-100" />
+                    <CornerFlourish className="absolute bottom-2.5 right-2.5 -scale-x-100 -scale-y-100" />
+
+                    <div className="relative z-10 text-center space-y-3">
+                      {sheet.showLogo && (
+                        <div className="w-16 h-16 mx-auto bg-white/80 rounded-full p-1 flex items-center justify-center overflow-hidden border border-[#9B6E32]/40">
+                          <img
+                            src="/images/seris-logo.png"
+                            alt="Seri's Hub"
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      )}
+
+                      <span className="inline-block bg-[#5A270C] text-[#FBF0D9] text-[10px] uppercase tracking-[0.2em] font-bold px-3.5 py-1 rounded-sm">
+                        {sheet.ribbon}
+                      </span>
+
+                      <h3 className="font-handwritten-ink font-bold text-2xl xl:text-[26px] text-[#431707] leading-tight">
+                        {sheet.title}
+                      </h3>
+
+                      {sheet.subtitle && (
+                        <p className="font-handwritten text-xl text-[#6A331C] bg-[#DFB674]/40 px-2 py-0.5 rounded-sm">
+                          {sheet.subtitle}
+                        </p>
+                      )}
+
+                      <div className="space-y-2 text-left font-handwritten-ink text-[13.5px] text-[#431707]/90 leading-snug pt-1">
+                        {sheet.paragraphs.map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="relative z-10 pt-3">
+                      <SheetSketch type={sheet.sketch} />
+                    </div>
+                  </motion.article>
+                );
+              })}
             </div>
-
-            {/* Ribbon Bookmark Accent */}
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute -bottom-3 left-1/2 -translate-x-1/2 w-5 h-7 bg-[#FFD21C] shadow-sm"
-              style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%)' }}
-            />
           </div>
 
-          {/* Desktop Page Dots */}
-          <div className="hidden lg:flex items-center justify-center gap-2 pt-3">
-            {[0, 1, 2].map((i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setSpreadState(([prev]) => [i, i >= prev ? 1 : -1])}
-                aria-label={`Go to spread ${i + 1}`}
-                className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                  i === spreadIdx ? 'w-8 bg-[#431707]' : 'w-2.5 bg-[#431707]/25 hover:bg-[#431707]/50'
-                }`}
-              />
-            ))}
-          </div>
+          {/* Mobile & Tablet Single-Top Parchment Sheet View */}
+          <div className="lg:hidden">
+            {(() => {
+              const sheet = STORY_SHEETS[activeSheet];
+              return (
+                <article
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 45%, #FBF0D9 0%, #F2D8A7 68%, #DFB674 100%)',
+                  }}
+                  className="relative rounded-[10px] border border-[#9B6E32]/60 shadow-[0_14px_30px_rgba(49,14,5,0.2)] p-7 sm:p-9 flex flex-col justify-between min-h-[440px]"
+                >
+                  <CornerFlourish className="absolute top-2.5 left-2.5" />
+                  <CornerFlourish className="absolute top-2.5 right-2.5 -scale-x-100" />
+                  <CornerFlourish className="absolute bottom-2.5 left-2.5 -scale-y-100" />
+                  <CornerFlourish className="absolute bottom-2.5 right-2.5 -scale-x-100 -scale-y-100" />
 
-          {/* Mobile Page Dots */}
-          <div className="flex lg:hidden items-center justify-center gap-2 pt-2">
-            {BOOK_PAGES.map((p, i) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setMobileState(([prev]) => [i, i >= prev ? 1 : -1])}
-                aria-label={`Go to page ${p.num}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  i === mobilePageIdx ? 'w-6 bg-[#431707]' : 'w-2 bg-[#431707]/25'
-                }`}
-              />
-            ))}
+                  <div className="relative z-10 text-center space-y-3">
+                    {sheet.showLogo && (
+                      <div className="w-16 h-16 mx-auto bg-white/80 rounded-full p-1 flex items-center justify-center overflow-hidden border border-[#9B6E32]/40">
+                        <img
+                          src="/images/seris-logo.png"
+                          alt="Seri's Hub"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    )}
+
+                    <span className="inline-block bg-[#5A270C] text-[#FBF0D9] text-[10px] uppercase tracking-[0.2em] font-bold px-3.5 py-1 rounded-sm">
+                      {sheet.ribbon}
+                    </span>
+
+                    <h3 className="font-handwritten-ink font-bold text-2xl sm:text-3xl text-[#431707] leading-tight">
+                      {sheet.title}
+                    </h3>
+
+                    {sheet.subtitle && (
+                      <p className="font-handwritten text-xl text-[#6A331C] bg-[#DFB674]/40 px-2 py-0.5 rounded-sm">
+                        {sheet.subtitle}
+                      </p>
+                    )}
+
+                    <div className="space-y-2.5 text-left font-handwritten-ink text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
+                      {sheet.paragraphs.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 pt-4">
+                    <SheetSketch type={sheet.sketch} />
+                  </div>
+                </article>
+              );
+            })()}
           </div>
         </div>
 
