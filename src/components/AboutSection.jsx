@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const PHILOSOPHY = [
@@ -138,8 +138,60 @@ function SheetSketch({ type }) {
 export default function AboutSection() {
   const [selectedSheet, setSelectedSheet] = useState(null);
   const [hoveredSheet, setHoveredSheet] = useState(null);
+  const [scrollSheet, setScrollSheet] = useState(0);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 1024
+  );
+  const mobileScrollRef = useRef(null);
+  const touchStartX = useRef(null);
 
-  const frontSheet = hoveredSheet !== null ? hoveredSheet : selectedSheet;
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 1024);
+    const handleScroll = () => {
+      if (window.innerWidth >= 1024 || !mobileScrollRef.current) return;
+      const rect = mobileScrollRef.current.getBoundingClientRect();
+      const scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const idx = Math.min(
+        STORY_SHEETS.length - 1,
+        Math.floor(progress * STORY_SHEETS.length)
+      );
+      setScrollSheet(idx);
+      setSelectedSheet(null);
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(diff) < 35) return;
+    const current = selectedSheet ?? scrollSheet;
+    if (diff < 0) {
+      setSelectedSheet((current + 1) % STORY_SHEETS.length);
+    } else {
+      setSelectedSheet((current - 1 + STORY_SHEETS.length) % STORY_SHEETS.length);
+    }
+  };
+
+  const frontSheet =
+    hoveredSheet !== null
+      ? hoveredSheet
+      : selectedSheet !== null
+      ? selectedSheet
+      : null;
 
   return (
     <section
@@ -201,38 +253,57 @@ export default function AboutSection() {
         </div>
 
         {/* Unified Responsive Fanned Vintage Parchment Story Stack (Desktop + Mobile) */}
-        <div className="py-2 sm:py-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
-              Hover or tap any page to bring it to the front
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {STORY_SHEETS.map((s, i) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setSelectedSheet((prev) => (prev === i ? null : i))}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                    frontSheet === i
-                      ? 'bg-[#431707] text-[#FFD21C]'
-                      : 'bg-white text-[#431707] border border-[#431707]/15 hover:bg-[#FFD21C]'
-                  }`}
-                >
-                  0{i + 1}
-                </button>
-              ))}
+        <div
+          ref={mobileScrollRef}
+          className="relative min-h-[190vh] lg:min-h-0 py-2 sm:py-4"
+        >
+          <div className="sticky top-20 lg:static">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
+                <span className="hidden lg:inline">
+                  Hover or tap any page to bring it to the front
+                </span>
+                <span className="lg:hidden">
+                  Scroll or swipe to flip pages
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {STORY_SHEETS.map((s, i) => {
+                  const isActiveBtn =
+                    frontSheet === i || (frontSheet === null && scrollSheet === i);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSelectedSheet((prev) => (prev === i ? null : i))}
+                      className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                        isActiveBtn
+                          ? 'bg-[#431707] text-[#FFD21C]'
+                          : 'bg-white text-[#431707] border border-[#431707]/15 hover:bg-[#FFD21C]'
+                      }`}
+                    >
+                      0{i + 1}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
-          {/* Fanned Vintage Parchment Stack (Works on both Mobile & Desktop) */}
-          <div className="flex items-center justify-center relative min-h-[470px] sm:min-h-[540px] lg:min-h-[590px] py-4 sm:py-6 overflow-x-clip">
+            {/* Fanned Vintage Parchment Stack (Works on both Mobile & Desktop) */}
             <div
-              className="relative flex items-center justify-center w-full max-w-[1260px]"
-              onMouseLeave={() => setHoveredSheet(null)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="flex items-center justify-center relative min-h-[470px] sm:min-h-[540px] lg:min-h-[590px] py-4 sm:py-6 overflow-x-clip"
             >
-              {STORY_SHEETS.map((sheet, idx) => {
-                const isFront = frontSheet === idx;
-                const zIndex = isFront ? 40 : 20 - idx;
+              <div
+                className="relative flex items-center justify-center w-full max-w-[1260px]"
+                onMouseLeave={() => setHoveredSheet(null)}
+              >
+                {STORY_SHEETS.map((sheet, idx) => {
+                  const isFront =
+                    frontSheet === idx ||
+                    (isMobile && frontSheet === null && scrollSheet === idx);
+                  const zIndex = isFront ? 40 : 20 - idx;
                 return (
                   <motion.article
                     key={sheet.id}
@@ -319,6 +390,7 @@ export default function AboutSection() {
                   </motion.article>
                 );
               })}
+              </div>
             </div>
           </div>
         </div>
