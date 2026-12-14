@@ -1,18 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
-const PHILOSOPHY = [
+const SHOP_PHOTOS = [
   {
-    title: 'Single-Origin Chocolate & Real Butter',
-    detail: '70% Belgian dark couverture, Madagascar vanilla bean, and cultured butter—never compound substitutes.',
+    id: 'shop-1',
+    label: 'The Dessert Counter',
+    image: '/images/pastry-assortment.webp',
+    alt: "Seri's Hub Dessert Counter",
   },
   {
-    title: 'Baked Fresh Every Morning',
-    detail: 'Small-batch sponges, crackle-top brownies, and sablé cookies pulled warm from our ovens daily.',
+    id: 'shop-2',
+    label: 'Fresh From Our Oven',
+    image: '/images/brownie-stack.webp',
+    alt: "Seri's Hub Baking Kitchen",
   },
   {
-    title: 'Homemade Care & Honest Value',
-    detail: 'Crafted to turn everyday cravings and milestone celebrations into memories worth sharing.',
+    id: 'shop-3',
+    label: 'Celebration Cakes',
+    image: '/images/celebration-cake.webp',
+    alt: "Seri's Hub Celebration Cake Display",
   },
 ];
 
@@ -298,17 +304,15 @@ export default function AboutSection() {
                   <motion.article
                     key={sheet.id}
                     onMouseEnter={() => setHoveredSheet(idx)}
-                    onMouseLeave={() => setHoveredSheet(null)}
                     onClick={() => setSelectedSheet((prev) => (prev === idx ? null : idx))}
                     onFocus={() => setHoveredSheet(idx)}
-                    onBlur={() => setHoveredSheet(null)}
                     tabIndex={0}
                     animate={{
                       rotate: isFront ? 0 : sheet.rotate,
-                      y: isFront ? -18 : idx * 4,
-                      scale: isFront ? 1.03 : 0.96,
+                      y: isFront ? -14 : idx * 3,
+                      scale: isFront ? 1.02 : 0.98,
                     }}
-                    transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                       zIndex,
                       background:
@@ -432,19 +436,44 @@ export default function AboutSection() {
           <span className="hidden sm:block h-px flex-1 max-w-[140px] bg-[#431707]/20" />
         </div>
 
-        {/* Ingredients & Philosophy Strip */}
-        <div className="bg-[#431707] text-[#FFF5EB] rounded-[28px] sm:rounded-[36px] p-8 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {PHILOSOPHY.map((item) => (
-            <div key={item.title} className="space-y-3">
-              <span className="inline-block w-10 h-1.5 rounded-full bg-[#FFD21C]" />
-              <h4 className="font-heading-rounded font-bold text-xl sm:text-2xl text-white leading-snug">
-                {item.title}
-              </h4>
-              <p className="text-sm text-[#FFF5EB]/80 leading-relaxed">
-                {item.detail}
-              </p>
+        {/* Shop Photos Gallery */}
+        <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#431707]/10 shadow-sm p-6 sm:p-10 lg:p-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#431707]/65">
+                Kottakkal, Kerala
+              </span>
+              <h3 className="mt-2 font-heading-rounded font-extrabold text-3xl sm:text-4xl lg:text-5xl uppercase text-[#431707] leading-[0.98]">
+                OUR SHOP
+              </h3>
             </div>
-          ))}
+            <p className="text-sm text-[#431707]/75 max-w-xs font-medium">
+              Step inside Seri&apos;s Hub—freshly baked cakes, brownies, and warm hospitality.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SHOP_PHOTOS.map((photo) => (
+              <div
+                key={photo.id}
+                className="rounded-[22px] overflow-hidden bg-[#FFF5EB] border border-[#431707]/10 group"
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={photo.image}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="px-5 py-3.5">
+                  <p className="font-heading-rounded font-bold text-base text-[#431707]">
+                    {photo.label}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
