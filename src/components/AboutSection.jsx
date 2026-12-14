@@ -258,35 +258,25 @@ export default function AboutSection() {
           className="relative min-h-[190vh] lg:min-h-0 py-2 sm:py-4"
         >
           <div className="sticky top-20 lg:static">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
-                <span className="hidden lg:inline">
-                  Hover or tap any page to bring it to the front
-                </span>
-                <span className="lg:hidden">
-                  Scroll or swipe to flip pages
-                </span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {STORY_SHEETS.map((s, i) => {
-                  const isActiveBtn =
-                    frontSheet === i || (frontSheet === null && scrollSheet === i);
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setSelectedSheet((prev) => (prev === i ? null : i))}
-                      className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                        isActiveBtn
-                          ? 'bg-[#431707] text-[#FFD21C]'
-                          : 'bg-white text-[#431707] border border-[#431707]/15 hover:bg-[#FFD21C]'
-                      }`}
-                    >
-                      0{i + 1}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2 mb-6">
+              {STORY_SHEETS.map((s, i) => {
+                const isActiveBtn =
+                  frontSheet === i || (frontSheet === null && scrollSheet === i);
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSelectedSheet((prev) => (prev === i ? null : i))}
+                    className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                      isActiveBtn
+                        ? 'bg-[#431707] text-[#FFD21C]'
+                        : 'bg-white text-[#431707] border border-[#431707]/15 hover:bg-[#FFD21C]'
+                    }`}
+                  >
+                    0{i + 1}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Fanned Vintage Parchment Stack (Works on both Mobile & Desktop) */}
