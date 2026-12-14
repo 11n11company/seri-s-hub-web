@@ -277,10 +277,10 @@ export default function AboutSection() {
                       background:
                         'radial-gradient(circle at 50% 45%, #FBF0D9 0%, #F2D8A7 68%, #DFB674 100%)',
                     }}
-                    className={`relative w-[235px] sm:w-[310px] lg:w-[380px] xl:w-[410px] min-h-[430px] sm:min-h-[490px] lg:min-h-[530px] shrink-0 rounded-[8px] border border-[#9B6E32]/60 shadow-[0_16px_32px_rgba(49,14,5,0.22)] p-4 sm:p-6 lg:p-7 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21C] ${
+                    className={`relative w-[225px] sm:w-[310px] lg:w-[380px] xl:w-[410px] min-h-[430px] sm:min-h-[490px] lg:min-h-[530px] shrink-0 rounded-[8px] border border-[#9B6E32]/60 shadow-[0_16px_32px_rgba(49,14,5,0.22)] p-4 sm:p-6 lg:p-7 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21C] ${
                       idx === 0
                         ? ''
-                        : '-ml-[212px] sm:-ml-[240px] lg:-ml-[185px]'
+                        : '-ml-[213px] sm:-ml-[240px] lg:-ml-[185px]'
                     }`}
                   >
                     {/* Paperclip on First Sheet */}

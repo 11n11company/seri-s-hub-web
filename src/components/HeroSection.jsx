@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Navbar from './Navbar';
 
@@ -56,11 +57,30 @@ export default function HeroSection({ onOpenSearch, onSelectCategory }) {
               </span>
             </div>
 
-            <img
-              src="/images/hero-cookie-pouch.webp"
-              alt="Seri's Hub Classic Chocolate Chip Cookie in Branded Kraft Pouch"
-              className="relative z-10 w-[250px] sm:w-[310px] lg:w-[360px] xl:w-[390px] h-auto object-contain block"
-            />
+            <div className="relative z-10 w-[250px] sm:w-[310px] lg:w-[360px] xl:w-[390px]">
+              {/* Floating Cookie Layer (Only the cookie + crumbs float) */}
+              <motion.img
+                src="/images/hero-cookie-only.webp"
+                alt=""
+                aria-hidden="true"
+                animate={{
+                  y: [0, -10, 0],
+                  rotate: [0, 0.8, 0, -0.8, 0],
+                }}
+                transition={{
+                  duration: 3.8,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="relative z-10 w-full h-auto object-contain block pointer-events-none select-none will-change-transform"
+              />
+              {/* Static Kraft Pouch Layer in Front */}
+              <img
+                src="/images/hero-pouch-only.webp"
+                alt="Seri's Hub Classic Chocolate Chip Cookie in Branded Kraft Pouch"
+                className="absolute inset-0 z-20 w-full h-auto object-contain block pointer-events-none select-none"
+              />
+            </div>
           </div>
 
           {/* Right Side Whitespace */}
