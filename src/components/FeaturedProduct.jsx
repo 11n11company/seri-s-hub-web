@@ -13,6 +13,12 @@ export default function FeaturedProduct({ onSelectProduct }) {
       className="w-full bg-[#FFF5EB] text-[#431707] py-8 sm:py-12 lg:py-14"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="pb-8">
+          <h2 className="font-heading-rounded font-extrabold uppercase text-4xl sm:text-5xl lg:text-6xl text-[#431707] leading-[0.98]">
+            OUR SIGNATURE PRODUCT
+          </h2>
+        </div>
+
         <motion.article
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -41,12 +47,12 @@ export default function FeaturedProduct({ onSelectProduct }) {
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#431707]/65">
-                Featured Product • {featured.category}
+                Main Specialty • {featured.category}
               </span>
 
-              <h2 className="mt-3 font-heading-rounded font-extrabold text-3xl sm:text-5xl text-[#431707] leading-[1.02]">
+              <h3 className="mt-3 font-heading-rounded font-extrabold text-3xl sm:text-5xl text-[#431707] leading-[1.02]">
                 {featured.name}
-              </h2>
+              </h3>
 
               <p className="mt-4 text-sm sm:text-base text-[#431707]/80 leading-relaxed max-w-lg font-medium">
                 {featured.description}
