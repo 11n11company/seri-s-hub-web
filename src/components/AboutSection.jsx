@@ -136,7 +136,7 @@ function SheetSketch({ type }) {
 }
 
 export default function AboutSection() {
-  const [selectedSheet, setSelectedSheet] = useState(0);
+  const [selectedSheet, setSelectedSheet] = useState(null);
   const [hoveredSheet, setHoveredSheet] = useState(null);
 
   const frontSheet = hoveredSheet !== null ? hoveredSheet : selectedSheet;
@@ -211,7 +211,7 @@ export default function AboutSection() {
                 <button
                   key={s.id}
                   type="button"
-                  onClick={() => setSelectedSheet(i)}
+                  onClick={() => setSelectedSheet((prev) => (prev === i ? null : i))}
                   className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                     frontSheet === i
                       ? 'bg-[#431707] text-[#FFD21C]'
@@ -238,7 +238,7 @@ export default function AboutSection() {
                     key={sheet.id}
                     onMouseEnter={() => setHoveredSheet(idx)}
                     onMouseLeave={() => setHoveredSheet(null)}
-                    onClick={() => setSelectedSheet(idx)}
+                    onClick={() => setSelectedSheet((prev) => (prev === idx ? null : idx))}
                     onFocus={() => setHoveredSheet(idx)}
                     onBlur={() => setHoveredSheet(null)}
                     tabIndex={0}
