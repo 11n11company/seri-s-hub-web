@@ -64,14 +64,15 @@ export default function HeroSection({ onOpenSearch, onSelectCategory }) {
                 alt=""
                 aria-hidden="true"
                 animate={{
-                  y: [0, -10, 0],
-                  rotate: [0, 0.8, 0, -0.8, 0],
+                  y: [0, -7, 0],
+                  rotate: [0, 0.5, 0, -0.5, 0],
                 }}
                 transition={{
                   duration: 3.8,
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
+                style={{ transformOrigin: '50% 32%' }}
                 className="relative z-10 w-full h-auto object-contain block pointer-events-none select-none will-change-transform"
               />
               {/* Static Kraft Pouch Layer in Front */}
