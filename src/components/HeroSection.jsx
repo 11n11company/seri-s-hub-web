@@ -64,8 +64,8 @@ export default function HeroSection({ onOpenSearch, onSelectCategory }) {
                 alt=""
                 aria-hidden="true"
                 animate={{
-                  y: [0, -7, 0],
-                  rotate: [0, 0.5, 0, -0.5, 0],
+                  y: [3, -4, 3],
+                  rotate: [0, 0.4, 0, -0.4, 0],
                 }}
                 transition={{
                   duration: 3.8,
