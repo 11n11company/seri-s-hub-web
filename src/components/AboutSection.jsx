@@ -25,10 +25,11 @@ const STORY_CHAPTERS = [
   },
   {
     year: '2026',
-    title: 'Collaboration with 8IT Cafe',
+    title: 'Collaboration with 8It Cafe',
     image: '/images/story-2026-8it.webp',
-    alt: "Seri's Hub x 8IT Cafe collaboration",
-    body: "A new collaboration bringing Seri's Hub desserts and cakes to the 8IT Cafe experience.",
+    alt: "Seri's Hub x 8It Cafe collaboration",
+    isCollab: true,
+    body: "A new collaboration bringing Seri's Hub desserts and cakes to the 8It Cafe experience.",
   },
 ];
 
@@ -117,7 +118,11 @@ export default function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center"
+                className={`py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center ${
+                  ch.isCollab
+                    ? 'bg-[#0B4628] text-[#FAF3E0] rounded-2xl px-6 sm:px-8 mt-4'
+                    : ''
+                }`}
               >
                 {/* Left Photo */}
                 <div className="md:col-span-4 lg:col-span-3">
@@ -131,20 +136,40 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                {/* Middle Yellow Pill + Year */}
-                <div className="md:col-span-3 lg:col-span-2 flex md:flex-col items-center md:items-start gap-4 md:gap-2 md:border-r md:border-[#431707]/15 md:pr-6">
-                  <span className="w-10 h-1.5 rounded-full bg-[#FFD21C] block" />
-                  <span className="font-heading-rounded font-extrabold text-3xl sm:text-4xl text-[#431707] leading-none">
+                {/* Middle Pill + Year */}
+                <div
+                  className={`md:col-span-3 lg:col-span-2 flex md:flex-col items-center md:items-start gap-4 md:gap-2 md:border-r md:pr-6 ${
+                    ch.isCollab ? 'md:border-[#FAF3E0]/20' : 'md:border-[#431707]/15'
+                  }`}
+                >
+                  <span
+                    className={`w-10 h-1.5 rounded-full block ${
+                      ch.isCollab ? 'bg-[#FAF3E0]' : 'bg-[#FFD21C]'
+                    }`}
+                  />
+                  <span
+                    className={`font-heading-rounded font-extrabold text-3xl sm:text-4xl leading-none ${
+                      ch.isCollab ? 'text-[#FAF3E0]' : 'text-[#431707]'
+                    }`}
+                  >
                     {ch.year}
                   </span>
                 </div>
 
                 {/* Right Title & Description */}
                 <div className="md:col-span-5 lg:col-span-7">
-                  <h3 className="font-heading-rounded font-bold text-2xl sm:text-[26px] text-[#431707] leading-tight">
+                  <h3
+                    className={`font-heading-rounded font-bold text-2xl sm:text-[26px] leading-tight ${
+                      ch.isCollab ? 'text-[#FAF3E0]' : 'text-[#431707]'
+                    }`}
+                  >
                     {ch.title}
                   </h3>
-                  <p className="mt-2 text-sm sm:text-[15px] text-[#431707]/80 leading-relaxed max-w-2xl">
+                  <p
+                    className={`mt-2 text-sm sm:text-[15px] leading-relaxed max-w-2xl ${
+                      ch.isCollab ? 'text-[#FAF3E0]/85' : 'text-[#431707]/80'
+                    }`}
+                  >
                     {ch.body}
                   </p>
                 </div>
@@ -152,13 +177,13 @@ export default function AboutSection() {
             ))}
           </div>
 
-          {/* Bottom Collaboration Lockup: Seri's Hub x 8IT Cafe */}
-          <div className="mt-4 pt-8 border-t border-[#431707]/10 flex items-center justify-center gap-6 sm:gap-10">
+          {/* Bottom Collaboration Lockup: Seri's Hub x 8It */}
+          <div className="mt-6 pt-8 border-t border-[#431707]/10 flex items-center justify-center gap-6 sm:gap-10">
             <span className="hidden sm:block h-px flex-1 max-w-[140px] bg-[#431707]/20" />
 
-            <div className="flex items-center gap-4 sm:gap-7">
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 bg-[#FFF5EB] rounded-full p-0.5 flex items-center justify-center overflow-hidden border border-[#431707]/15">
+                <div className="w-11 h-11 bg-[#FFF5EB] rounded-full p-0.5 flex items-center justify-center overflow-hidden border border-[#431707]/15">
                   <img
                     src="/images/seris-logo.png"
                     alt="Seri's Hub"
@@ -179,13 +204,20 @@ export default function AboutSection() {
                 ×
               </span>
 
-              <div className="leading-none text-left">
-                <span className="font-heading-rounded font-extrabold text-xl sm:text-2xl text-[#431707] tracking-tight block">
-                  8IT
-                </span>
-                <span className="font-heading-rounded font-bold text-sm sm:text-base text-[#431707] block -mt-0.5">
-                  Cafe
-                </span>
+              <div className="flex items-center gap-3 bg-[#0B4628] text-[#FAF3E0] px-4 py-2 rounded-full shadow-xs">
+                <img
+                  src="/images/8it-logo.webp"
+                  alt="8It Cafe Logo"
+                  className="w-10 h-10 rounded-full object-cover shrink-0"
+                />
+                <div className="leading-none text-left pr-1">
+                  <span className="font-heading-rounded font-extrabold text-lg sm:text-xl text-[#FAF3E0] tracking-tight block">
+                    8It Cafe
+                  </span>
+                  <span className="text-[9px] text-[#FAF3E0]/85 font-medium block mt-0.5">
+                    Ate It. Loved It. <em className="font-bold">That&apos;s It</em>
+                  </span>
+                </div>
               </div>
             </div>
 
