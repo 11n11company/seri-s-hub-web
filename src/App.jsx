@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import HeroSection from './components/HeroSection';
 import OurCollection from './components/OurCollection';
+import FeaturedProduct from './components/FeaturedProduct';
 import AboutSection from './components/AboutSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import Footer from './components/Footer';
@@ -46,7 +47,10 @@ export default function App() {
         onSelectProduct={setSelectedProduct}
       />
 
-      {/* 3. About Seri's Hub */}
+      {/* 3. Featured Product */}
+      <FeaturedProduct onSelectProduct={setSelectedProduct} />
+
+      {/* 4. About Seri's Hub */}
       <AboutSection />
 
       {/* 4. Customer Testimonials */}
