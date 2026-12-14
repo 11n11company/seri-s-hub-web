@@ -14,7 +14,7 @@ export default function TestimonialsSection() {
           <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
             Sweet Words
           </span>
-          <h2 className="mt-3 font-chunky text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-[#3B170B]">
+          <h2 className="mt-3 font-chunky text-3xl sm:text-5xl lg:text-7xl uppercase leading-[0.95] text-[#3B170B]">
             CUSTOMER TESTIMONIALS
           </h2>
         </div>

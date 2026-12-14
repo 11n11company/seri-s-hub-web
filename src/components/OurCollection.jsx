@@ -3,8 +3,14 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { COLLECTION_CATEGORIES, MENU_ITEMS, formatINR } from '../data/dessertsData';
 
-export default function OurCollection({ onSelectProduct }) {
-  const [activeCategory, setActiveCategory] = useState('All');
+export default function OurCollection({
+  activeCategory: controlledCategory,
+  onSelectCategory,
+  onSelectProduct,
+}) {
+  const [internalCategory, setInternalCategory] = useState('All');
+  const activeCategory = controlledCategory ?? internalCategory;
+  const setActiveCategory = onSelectCategory ?? setInternalCategory;
 
   const filtered =
     activeCategory === 'All'
@@ -28,7 +34,7 @@ export default function OurCollection({ onSelectProduct }) {
                 SERIS.HUB — OUR MENU ({filtered.length})
               </span>
             </div>
-            <h2 className="mt-2 font-chunky uppercase text-5xl sm:text-6xl lg:text-7xl text-[#3B170B] leading-[0.95]">
+            <h2 className="mt-2 font-chunky uppercase text-4xl sm:text-6xl lg:text-7xl text-[#3B170B] leading-[0.95]">
               EXPLORE OUR MENU
             </h2>
           </div>

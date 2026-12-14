@@ -10,6 +10,7 @@ import { SearchModal, ProductDetailModal } from './components/Overlays';
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('All');
   const [showStickyNav, setShowStickyNav] = useState(false);
 
   useEffect(() => {
@@ -21,7 +22,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#F7EFE4] text-[#3B170B]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#310E05] text-[#431707]">
       {/* Sticky Scrolled Navigation */}
       {showStickyNav && (
         <div className="fixed top-0 left-0 right-0 z-40">
@@ -32,11 +33,19 @@ export default function App() {
         </div>
       )}
 
-      {/* 1. Locked Hero Section */}
-      <HeroSection onOpenSearch={() => setSearchOpen(true)} />
+      {/* 1. Hero Section + Category Strip + Artisanal Bakery Intro */}
+      <HeroSection
+        onOpenSearch={() => setSearchOpen(true)}
+        activeCategory={activeCategory}
+        onSelectCategory={setActiveCategory}
+      />
 
       {/* 2. Our Collection (Browse & Check Prices) */}
-      <OurCollection onSelectProduct={setSelectedProduct} />
+      <OurCollection
+        activeCategory={activeCategory}
+        onSelectCategory={setActiveCategory}
+        onSelectProduct={setSelectedProduct}
+      />
 
       {/* 3. About Seri's Hub */}
       <AboutSection />

@@ -2,38 +2,35 @@
 
 @layer base {
   :root {
-    --cream-bg: #F7EFE4;
-    --card-white: #FFFFFF;
-    --chocolate: #3B170B;
-    --chocolate-soft: #6A331C;
-    --sun-yellow: #FDDD22;
-    --badge-green: #1BA94C;
-    --badge-orange: #FF6B1A;
+    --deep-chocolate: #431707;
+    --dark-brown: #310E05;
+    --warm-cream: #FFF5EB;
+    --light-beige: #F2D9C2;
+    --bright-yellow: #FFD21C;
+    --white: #FFFFFF;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: 'Manrope', sans-serif;
-    background-color: #F7EFE4;
-    color: #3B170B;
+    background-color: #310E05;
+    color: #431707;
   }
 
   html,
   body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
-.font-chunky {
-  font-family: 'Titan One', 'Fredoka', sans-serif;
-  letter-spacing: -0.01em;
-  line-height: 0.94;
+.font-heading-rounded {
+  font-family: 'Fredoka', 'Manrope', sans-serif;
+  line-height: 1.02;
 }
 
-.font-display-round {
-  font-family: 'Fredoka', 'Manrope', sans-serif;
-  line-height: 1.05;
+.font-handwritten {
+  font-family: 'Caveat', cursive;
 }
 
 /* Custom subtle scrollbar */
@@ -41,12 +38,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F7EFE4;
+  background: #FFF5EB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3B170B;
+  background: #431707;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6A331C;
+  background: #310E05;
 }

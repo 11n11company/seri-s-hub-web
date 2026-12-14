@@ -51,7 +51,7 @@ export default function AboutSection() {
               <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#6A331C]">
                 About Seri&apos;s Hub
               </span>
-              <h2 className="mt-4 font-chunky text-4xl sm:text-5xl lg:text-6xl uppercase text-[#3B170B] leading-[0.98]">
+              <h2 className="mt-4 font-chunky text-3xl sm:text-5xl lg:text-6xl uppercase text-[#3B170B] leading-[0.98]">
                 A JOURNEY OF PASSION &amp; HOMEMADE GOODNESS
               </h2>
               <p className="mt-5 text-sm sm:text-base text-[#6A331C] max-w-2xl leading-relaxed font-medium">

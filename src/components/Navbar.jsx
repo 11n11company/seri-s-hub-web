@@ -1,107 +1,107 @@
 import React, { useState } from 'react';
-import { Search, Menu, X } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Menu', href: '#collection' },
-  { label: 'About', href: '#about' },
-  { label: 'Reviews', href: '#testimonials' },
+  { label: 'Our Menu', href: '#collection' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Testimonials', href: '#testimonials' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar({ onOpenSearch, variant = 'hero' }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const isHero = variant === 'hero';
 
   return (
     <header
       className={
         isHero
-          ? 'w-full relative z-30 bg-[#F7EFE4]'
-          : 'sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#3B170B]/10 shadow-xs text-[#3B170B]'
+          ? 'w-full relative z-30 px-4 sm:px-8 pt-4 sm:pt-6'
+          : 'sticky top-0 z-40 w-full px-4 sm:px-8 py-2.5 bg-[#310E05]/95 backdrop-blur-md'
       }
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between gap-4">
-        {/* Left: Seri's Hub Logo & Chunky Wordmark */}
-        <a href="#home" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-12 h-12 sm:w-13 sm:h-13 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden border-2 border-[#3B170B]/15 shadow-xs">
+      <div className="max-w-[1360px] mx-auto bg-[#431707] text-white rounded-full px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 shadow-sm">
+        {/* Left: Hamburger Menu + Search */}
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle Menu"
+            aria-expanded={menuOpen}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            {menuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="Search desserts"
+            className="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-white/90 hover:bg-white/10 hover:text-[#FFD21C] transition-colors cursor-pointer"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Center: Original Seri's Hub Logo + Wordmark + Tagline */}
+        <a href="#home" className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden shrink-0">
             <img
               src="/images/seris-logo.png"
               alt="Seri's Hub Logo"
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="leading-none">
-            <span className="font-chunky text-xl sm:text-2xl text-[#3B170B] block tracking-tight">
-              Seri&apos;s Hub<span className="text-[#FF6B1A]">.</span>
+          <div className="leading-none truncate">
+            <span className="font-heading-rounded font-bold text-base sm:text-xl text-white block tracking-tight">
+              Seri&apos;s Hub.
             </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-bold text-[#6A331C] block mt-1">
+            <span className="text-[7px] sm:text-[9px] uppercase tracking-[0.18em] sm:tracking-[0.22em] font-semibold text-[#F2D9C2] block mt-0.5">
               DESSERTS &amp; CAKES
             </span>
           </div>
         </a>
 
-        {/* Center: Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
-          {NAV_LINKS.map((link, idx) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className={`text-sm font-bold transition-colors pb-1 ${
-                idx === 0 && isHero
-                  ? 'text-[#3B170B] border-b-[3px] border-[#FDDD22]'
-                  : 'text-[#3B170B]/80 hover:text-[#3B170B] hover:border-b-[3px] hover:border-[#FDDD22]'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right: Search, Yellow Pill CTA & Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            aria-label="Search desserts"
-            className="w-10 h-10 rounded-full bg-white border border-[#3B170B]/15 text-[#3B170B] flex items-center justify-center hover:bg-[#FDDD22] transition-colors cursor-pointer"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
+        {/* Right: Yellow Rounded Order Now Button */}
+        <div className="flex items-center shrink-0">
           <a
             href="#collection"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FDDD22] text-[#3B170B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#3B170B] hover:text-[#FDDD22] transition-colors"
+            className="px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#FFD21C] text-[#310E05] text-[11px] sm:text-sm font-bold hover:bg-white transition-colors whitespace-nowrap"
           >
-            Our Menu
+            Order Now
           </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle Menu"
-            aria-expanded={mobileOpen}
-            className="lg:hidden w-10 h-10 rounded-full bg-white border border-[#3B170B]/15 text-[#3B170B] flex items-center justify-center cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-white text-[#3B170B] px-5 py-4 border-t border-[#3B170B]/10 flex flex-col gap-3">
+      {/* Expandable Navigation Drawer */}
+      {menuOpen && (
+        <nav
+          aria-label="Primary navigation"
+          className="max-w-[1360px] mx-auto mt-2 bg-[#431707] text-white rounded-2xl px-6 py-4 shadow-lg border border-[#F2D9C2]/15 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3 sm:gap-8"
+        >
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="text-sm font-bold uppercase tracking-[0.14em] py-1.5 hover:text-[#FF6B1A] transition-colors"
+              onClick={() => setMenuOpen(false)}
+              className="text-sm font-semibold text-[#FFF5EB] hover:text-[#FFD21C] transition-colors"
             >
               {link.label}
             </a>
           ))}
-        </div>
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenSearch();
+            }}
+            className="sm:hidden inline-flex items-center gap-2 text-sm font-semibold text-[#FFD21C] text-left cursor-pointer"
+          >
+            <Search className="w-4 h-4" />
+            Search Menu
+          </button>
+        </nav>
       )}
     </header>
   );
