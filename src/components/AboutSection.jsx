@@ -156,44 +156,24 @@ export default function AboutSection() {
           <div className="mt-6 pt-8 border-t border-[#431707]/10 flex items-center justify-center gap-6 sm:gap-10">
             <span className="hidden sm:block h-px flex-1 max-w-[140px] bg-[#431707]/20" />
 
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
-              <div className="flex items-center gap-2.5">
-                <div className="w-11 h-11 bg-[#FFF5EB] rounded-full p-0.5 flex items-center justify-center overflow-hidden border border-[#431707]/15">
-                  <img
-                    src="/images/seris-logo.png"
-                    alt="Seri's Hub"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="leading-none">
-                  <span className="font-handwritten font-bold text-2xl sm:text-3xl text-[#431707] block">
-                    Seri&apos;s Hub
-                  </span>
-                  <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.26em] font-bold text-[#431707]/70 block mt-0.5">
-                    DESSERTS
-                  </span>
-                </div>
+            <div className="flex items-center justify-center gap-5 sm:gap-8">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[#FFF5EB] rounded-full p-1 flex items-center justify-center overflow-hidden border border-[#431707]/15 shadow-xs">
+                <img
+                  src="/images/seris-logo.png"
+                  alt="Seri's Hub Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
 
-              <span className="text-xl sm:text-2xl font-light text-[#431707]/70 select-none">
+              <span className="text-2xl sm:text-3xl font-light text-[#431707]/70 select-none">
                 ×
               </span>
 
-              <div className="flex items-center gap-3 bg-[#0B4628] text-[#FAF3E0] px-4 py-2 rounded-full shadow-xs">
-                <img
-                  src="/images/8it-logo.webp"
-                  alt="8It Cafe Logo"
-                  className="w-10 h-10 rounded-full object-cover shrink-0"
-                />
-                <div className="leading-none text-left pr-1">
-                  <span className="font-heading-rounded font-extrabold text-lg sm:text-xl text-[#FAF3E0] tracking-tight block">
-                    8It Cafe
-                  </span>
-                  <span className="text-[9px] text-[#FAF3E0]/85 font-medium block mt-0.5">
-                    Ate It. Loved It. <em className="font-bold">That&apos;s It</em>
-                  </span>
-                </div>
-              </div>
+              <img
+                src="/images/8it-logo.webp"
+                alt="8It — Ate It. Loved It. That's It"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shadow-xs shrink-0"
+              />
             </div>
 
             <span className="hidden sm:block h-px flex-1 max-w-[140px] bg-[#431707]/20" />
