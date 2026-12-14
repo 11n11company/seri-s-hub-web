@@ -139,20 +139,23 @@ function CornerFlourish({ className = '' }) {
 }
 
 export default function AboutSection() {
-  const [spreadIdx, setSpreadIdx] = useState(0);
+  const [[spreadIdx, direction], setSpreadState] = useState([0, 1]);
   const current = BOOK_SPREADS[spreadIdx];
 
-  const prevSpread = () => {
-    setSpreadIdx((i) => (i - 1 + BOOK_SPREADS.length) % BOOK_SPREADS.length);
+  const paginate = (newDirection) => {
+    setSpreadState(([prev]) => [
+      (prev + newDirection + BOOK_SPREADS.length) % BOOK_SPREADS.length,
+      newDirection,
+    ]);
   };
 
-  const nextSpread = () => {
-    setSpreadIdx((i) => (i + 1) % BOOK_SPREADS.length);
+  const goToSpread = (targetIdx) => {
+    setSpreadState(([prev]) => [targetIdx, targetIdx >= prev ? 1 : -1]);
   };
 
   const handleDragEnd = (_, info) => {
-    if (info.offset.x < -50) nextSpread();
-    else if (info.offset.x > 50) prevSpread();
+    if (info.offset.x < -45) paginate(1);
+    else if (info.offset.x > 45) paginate(-1);
   };
 
   return (
@@ -214,17 +217,17 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Single Interactive Swipeable Storybook */}
-        <div className="space-y-4">
+        {/* Single Bound Hardcover 3D Page-Flipping Storybook */}
+        <div className="max-w-[960px] mx-auto space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 px-1">
             <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
-              {current.pagesLabel} • Swipe or click arrows to turn pages
+              {current.pagesLabel} • Swipe or click to flip pages
             </span>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={prevSpread}
+                onClick={() => paginate(-1)}
                 aria-label="Previous story pages"
                 className="w-10 h-10 rounded-full bg-white border border-[#431707]/15 text-[#431707] flex items-center justify-center hover:bg-[#FFD21C] transition-colors cursor-pointer"
               >
@@ -232,7 +235,7 @@ export default function AboutSection() {
               </button>
               <button
                 type="button"
-                onClick={nextSpread}
+                onClick={() => paginate(1)}
                 aria-label="Next story pages"
                 className="w-10 h-10 rounded-full bg-[#FFD21C] text-[#310E05] flex items-center justify-center hover:bg-[#431707] hover:text-white transition-colors cursor-pointer"
               >
@@ -241,104 +244,155 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="relative rounded-[20px] p-1.5 sm:p-2 bg-[#C8A169]/35 shadow-[0_14px_34px_rgba(67,23,7,0.12)] border border-[#9B6E32]/25 overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.18}
-                onDragEnd={handleDragEnd}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.25 }}
-                className="grid grid-cols-1 lg:grid-cols-2 rounded-[16px] overflow-hidden border border-[#9B6E32]/35 bg-[#F6E6C6] cursor-grab active:cursor-grabbing select-none"
-              >
-                {/* Left Page */}
-                <div
-                  className="relative p-7 sm:p-10 lg:p-12 min-h-[380px] sm:min-h-[430px] border-b lg:border-b-0 lg:border-r border-[#9B6E32]/30 flex flex-col justify-between"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, #EBD3A4 0%, #F7EAD0 14%, #F8EED8 86%, #E5C893 100%)',
-                  }}
-                >
-                  <CornerFlourish className="absolute top-3 left-3" />
-                  <CornerFlourish className="absolute bottom-3 left-3 -scale-y-100" />
-                  <div className="relative z-10 space-y-3.5 text-[#431707]">
-                    <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
-                      {current.left.eyebrow}
-                    </span>
-                    <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
-                      {current.left.heading}
-                    </h3>
-                    {current.left.subtitle && (
-                      <p className="font-handwritten text-2xl text-[#6A331C] leading-snug">
-                        {current.left.subtitle}
-                      </p>
-                    )}
-                    <div className="space-y-2.5 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
-                      {current.left.paragraphs.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+          {/* Dark-Chocolate Leather Hardcover Binding */}
+          <div
+            className="relative rounded-[22px] p-3 sm:p-4 lg:p-5 bg-[#431707] shadow-[0_24px_48px_rgba(49,14,5,0.28)] border-2 border-[#310E05]"
+            style={{ perspective: '1800px' }}
+          >
+            {/* Subtle Gold Foil Inner Cover Trim */}
+            <div className="relative rounded-[14px] p-1 sm:p-1.5 bg-[#E6CE9F] border border-[#C9AE49]/50 shadow-inner">
+              {/* Layered Paper Stack Edge Effect */}
+              <div className="relative rounded-[10px] bg-[#D8BC88] p-[3px] shadow-md">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.div
+                    key={current.id}
+                    custom={direction}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.14}
+                    onDragEnd={handleDragEnd}
+                    initial={{
+                      rotateY: direction > 0 ? 55 : -55,
+                      opacity: 0,
+                      scale: 0.97,
+                    }}
+                    animate={{
+                      rotateY: 0,
+                      opacity: 1,
+                      scale: 1,
+                    }}
+                    exit={{
+                      rotateY: direction > 0 ? -55 : 55,
+                      opacity: 0,
+                      scale: 0.97,
+                    }}
+                    transition={{
+                      duration: 0.42,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{ transformStyle: 'preserve-3d', transformOrigin: 'center center' }}
+                    className="relative grid grid-cols-1 lg:grid-cols-2 rounded-[8px] overflow-hidden border border-[#9B6E32]/40 bg-[#F6E6C6] cursor-grab active:cursor-grabbing select-none"
+                  >
+                    {/* Center Bound Spine Shadow Overlay (Desktop) */}
+                    <div
+                      aria-hidden="true"
+                      className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-20"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, rgba(67,23,7,0) 0%, rgba(67,23,7,0.16) 45%, rgba(49,14,5,0.28) 50%, rgba(67,23,7,0.16) 55%, rgba(67,23,7,0) 100%)',
+                      }}
+                    />
 
-                {/* Right Page */}
-                <div
-                  className="relative p-7 sm:p-10 lg:p-12 min-h-[380px] sm:min-h-[430px] flex flex-col justify-center"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, #E5C893 0%, #F8EED8 14%, #F7EAD0 86%, #EBD3A4 100%)',
-                  }}
-                >
-                  <CornerFlourish className="absolute top-3 right-3 -scale-x-100" />
-                  <CornerFlourish className="absolute bottom-3 right-3 -scale-x-100 -scale-y-100" />
-
-                  {current.right.isClosingSeal ? (
-                    <div className="relative z-10 flex flex-col items-center text-center py-6">
-                      <div className="w-28 h-28 bg-white rounded-full p-1.5 flex items-center justify-center overflow-hidden border-2 border-[#9B6E32]/40 shadow-sm">
-                        <img
-                          src="/images/seris-logo.png"
-                          alt="Seri's Hub Seal"
-                          className="w-full h-full object-contain"
-                        />
+                    {/* Left Page */}
+                    <div
+                      className="relative p-7 sm:p-9 lg:p-11 min-h-[430px] sm:min-h-[500px] border-b lg:border-b-0 lg:border-r border-[#9B6E32]/30 flex flex-col justify-between"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, #E7CB97 0%, #F7EAD0 10%, #FAF1DD 88%, #E1C28A 100%)',
+                      }}
+                    >
+                      <CornerFlourish className="absolute top-3 left-3" />
+                      <CornerFlourish className="absolute bottom-3 left-3 -scale-y-100" />
+                      <div className="relative z-10 space-y-3.5 text-[#431707]">
+                        <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
+                          {current.left.eyebrow}
+                        </span>
+                        <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                          {current.left.heading}
+                        </h3>
+                        {current.left.subtitle && (
+                          <p className="font-handwritten text-2xl text-[#6A331C] leading-snug">
+                            {current.left.subtitle}
+                          </p>
+                        )}
+                        <div className="space-y-2.5 text-sm text-[#431707]/90 leading-relaxed pt-1">
+                          {current.left.paragraphs.map((p) => (
+                            <p key={p}>{p}</p>
+                          ))}
+                        </div>
                       </div>
-                      <h3 className="mt-5 font-heading-rounded font-extrabold text-3xl text-[#431707] tracking-wide">
-                        SERIS.HUB
-                      </h3>
-                      <p className="mt-2 font-handwritten text-2xl sm:text-3xl text-[#6A331C]">
-                        Homemade goodness. Made to be shared.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="relative z-10 space-y-3.5 text-[#431707]">
-                      <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
-                        {current.right.eyebrow}
+                      <span className="relative z-10 mt-6 text-[11px] font-bold tracking-widest text-[#7A4B1E]/75">
+                        0{spreadIdx * 2 + 1}
                       </span>
-                      <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
-                        {current.right.heading}
-                      </h3>
-                      <div className="space-y-2.5 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
-                        {current.right.paragraphs.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                      </div>
                     </div>
-                  )}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+
+                    {/* Right Page */}
+                    <div
+                      className="relative p-7 sm:p-9 lg:p-11 min-h-[430px] sm:min-h-[500px] flex flex-col justify-between"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, #E1C28A 0%, #FAF1DD 12%, #F7EAD0 90%, #E7CB97 100%)',
+                      }}
+                    >
+                      <CornerFlourish className="absolute top-3 right-3 -scale-x-100" />
+                      <CornerFlourish className="absolute bottom-3 right-3 -scale-x-100 -scale-y-100" />
+
+                      {current.right.isClosingSeal ? (
+                        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-6">
+                          <div className="w-28 h-28 bg-white rounded-full p-1.5 flex items-center justify-center overflow-hidden border-2 border-[#9B6E32]/40 shadow-sm">
+                            <img
+                              src="/images/seris-logo.png"
+                              alt="Seri's Hub Seal"
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <h3 className="mt-5 font-heading-rounded font-extrabold text-3xl text-[#431707] tracking-wide">
+                            SERIS.HUB
+                          </h3>
+                          <p className="mt-2 font-handwritten text-2xl sm:text-3xl text-[#6A331C]">
+                            Homemade goodness. Made to be shared.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="relative z-10 space-y-3.5 text-[#431707]">
+                          <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
+                            {current.right.eyebrow}
+                          </span>
+                          <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                            {current.right.heading}
+                          </h3>
+                          <div className="space-y-2.5 text-sm text-[#431707]/90 leading-relaxed pt-1">
+                            {current.right.paragraphs.map((p) => (
+                              <p key={p}>{p}</p>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      <span className="relative z-10 mt-6 text-[11px] font-bold tracking-widest text-[#7A4B1E]/75 text-right">
+                        0{spreadIdx * 2 + 2}
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Ribbon Bookmark Accent */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute -bottom-3 left-1/2 -translate-x-1/2 w-5 h-7 bg-[#FFD21C] shadow-sm"
+              style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%)' }}
+            />
           </div>
 
           {/* Page Dots */}
-          <div className="flex items-center justify-center gap-2 pt-1">
+          <div className="flex items-center justify-center gap-2 pt-3">
             {BOOK_SPREADS.map((sp, i) => (
               <button
                 key={sp.id}
                 type="button"
-                onClick={() => setSpreadIdx(i)}
+                onClick={() => goToSpread(i)}
                 aria-label={`Go to ${sp.pagesLabel}`}
                 className={`h-2.5 rounded-full transition-all cursor-pointer ${
                   i === spreadIdx ? 'w-8 bg-[#431707]' : 'w-2.5 bg-[#431707]/25 hover:bg-[#431707]/50'
