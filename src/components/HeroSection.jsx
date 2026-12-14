@@ -208,40 +208,6 @@ export default function HeroSection({
             })}
           </div>
         </div>
-
-        {/* Following Section Opening: The Artisanal Bakery */}
-        <div className="bg-[#FFF5EB] px-5 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-6">
-          <div className="max-w-3xl">
-            <div className="flex items-start gap-2">
-              <h2 className="font-heading-rounded font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-[#431707] leading-tight">
-                The{' '}
-                <span className="relative inline-block px-3 py-0.5 mx-0.5">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-[#FFD21C] rounded-xl -rotate-2"
-                  />
-                  <span className="relative z-10 font-handwritten italic font-bold text-4xl sm:text-5xl text-[#310E05]">
-                    Artisanal
-                  </span>
-                </span>{' '}
-                Bakery
-              </h2>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 28 28"
-                fill="none"
-                aria-hidden="true"
-                className="text-[#FFD21C] shrink-0 -mt-1"
-              >
-                <path d="M6 22L14 6M14 24L24 12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-              </svg>
-            </div>
-            <p className="mt-3 text-sm sm:text-base text-[#431707]/80 leading-relaxed max-w-xl font-medium">
-              Experience true warmth and comfort, where artisan craft meets premium taste.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
