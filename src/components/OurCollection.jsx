@@ -23,7 +23,7 @@ export default function OurCollection({
   return (
     <section
       id="collection"
-      className="w-full bg-[#F7EFE4] text-[#3B170B] py-12 sm:py-16 lg:py-20"
+      className="w-full bg-[#FFF5EB] text-[#431707] py-12 sm:py-16 lg:py-20"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header & Category Filter Pills */}

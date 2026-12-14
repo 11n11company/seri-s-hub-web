@@ -15,14 +15,14 @@ export default function HeroSection({
   };
 
   return (
-    <section id="home" className="w-full bg-[#310E05] pt-2.5 sm:pt-4 lg:pt-6 px-2.5 sm:px-4 lg:px-6">
-      {/* Large Warm-Cream Rounded Website Container */}
-      <div className="max-w-[1440px] mx-auto bg-[#FFF5EB] rounded-t-[24px] sm:rounded-t-[36px] overflow-hidden">
+    <section id="home" className="w-full bg-[#FFF5EB]">
+      {/* Full-Screen Warm-Cream Container */}
+      <div className="w-full bg-[#FFF5EB] overflow-hidden">
         {/* Rounded Dark-Chocolate Navigation Bar */}
         <Navbar variant="hero" onOpenSearch={onOpenSearch} />
 
         {/* Wide Horizontal Hero Composition */}
-        <div className="relative px-5 sm:px-10 lg:px-14 pt-6 sm:pt-10 pb-0 min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] flex flex-col justify-between overflow-hidden">
+        <div className="max-w-[1440px] mx-auto relative px-5 sm:px-10 lg:px-14 pt-6 sm:pt-10 pb-0 min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] flex flex-col justify-between overflow-hidden">
           {/* Oversized Pale-Beige Background Typography */}
           <div
             aria-hidden="true"

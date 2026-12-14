@@ -18,7 +18,7 @@ export default function Navbar({ onOpenSearch, variant = 'hero' }) {
       className={
         isHero
           ? 'w-full relative z-30 px-4 sm:px-8 pt-4 sm:pt-6'
-          : 'sticky top-0 z-40 w-full px-4 sm:px-8 py-2.5 bg-[#310E05]/95 backdrop-blur-md'
+          : 'sticky top-0 z-40 w-full px-4 sm:px-8 py-2.5 bg-[#FFF5EB]/95 backdrop-blur-md'
       }
     >
       <div className="max-w-[1360px] mx-auto bg-[#431707] text-white rounded-full px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 shadow-sm">

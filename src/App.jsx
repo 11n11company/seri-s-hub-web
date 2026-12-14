@@ -22,7 +22,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#310E05] text-[#431707]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#FFF5EB] text-[#431707]">
       {/* Sticky Scrolled Navigation */}
       {showStickyNav && (
         <div className="fixed top-0 left-0 right-0 z-40">
