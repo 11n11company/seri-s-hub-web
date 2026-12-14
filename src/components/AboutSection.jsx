@@ -47,6 +47,61 @@ const PHILOSOPHY = [
   },
 ];
 
+function CornerFlourish({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 80 80"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none w-16 h-16 text-[#9B6E32]/30 ${className}`}
+    >
+      <path
+        d="M8 72 C12 44, 24 22, 68 10 M16 58 C28 54, 34 42, 30 30 M32 40 C46 42, 56 32, 60 20"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle cx="68" cy="10" r="3" fill="currentColor" />
+      <circle cx="30" cy="30" r="2.5" fill="currentColor" />
+      <circle cx="60" cy="20" r="2.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+function StoryBookSpread({ leftPage, rightPage }) {
+  return (
+    <div className="relative rounded-[20px] p-1.5 sm:p-2 bg-[#C8A169]/35 shadow-[0_14px_34px_rgba(67,23,7,0.12)] border border-[#9B6E32]/25">
+      <div className="grid grid-cols-1 lg:grid-cols-2 rounded-[16px] overflow-hidden border border-[#9B6E32]/35 bg-[#F6E6C6]">
+        {/* Left Page */}
+        <div
+          className="relative p-7 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-[#9B6E32]/30"
+          style={{
+            background:
+              'linear-gradient(90deg, #EBD3A4 0%, #F7EAD0 14%, #F8EED8 86%, #E5C893 100%)',
+          }}
+        >
+          <CornerFlourish className="absolute top-3 left-3" />
+          <CornerFlourish className="absolute bottom-3 left-3 -scale-y-100" />
+          <div className="relative z-10">{leftPage}</div>
+        </div>
+
+        {/* Right Page */}
+        <div
+          className="relative p-7 sm:p-10 lg:p-12"
+          style={{
+            background:
+              'linear-gradient(90deg, #E5C893 0%, #F8EED8 14%, #F7EAD0 86%, #EBD3A4 100%)',
+          }}
+        >
+          <CornerFlourish className="absolute top-3 right-3 -scale-x-100" />
+          <CornerFlourish className="absolute bottom-3 right-3 -scale-x-100 -scale-y-100" />
+          <div className="relative z-10">{rightPage}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function AboutSection() {
   return (
     <section
@@ -107,7 +162,140 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Horizontal Story Timeline (2014 -> 2018 -> 2026 -> 2026 8IT Cafe) */}
+        {/* Full Story Storybook Spreads */}
+        <div className="space-y-8">
+          {/* Open Book Spread 1: 2014 Jeddah & 2018 Kottakkal */}
+          <StoryBookSpread
+            leftPage={
+              <div className="space-y-4 text-[#431707]">
+                <span className="text-[11px] uppercase tracking-[0.24em] font-extrabold text-[#7A4B1E]">
+                  Chapter I — 2014, Jeddah
+                </span>
+                <h3 className="font-heading-rounded font-extrabold text-3xl sm:text-4xl uppercase leading-none">
+                  OUR STORY
+                </h3>
+                <p className="font-handwritten text-2xl sm:text-[26px] text-[#6A331C] leading-snug">
+                  A journey of passion, friendship and homemade goodness.
+                </p>
+                <div className="space-y-3 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed">
+                  <p>
+                    Every brand has a story. Some begin with a business plan, while others grow from a passion that slowly becomes a dream.
+                  </p>
+                  <p>
+                    The story of <strong>SERIS.HUB</strong> began in 2014, in Jeddah, Saudi Arabia, with Sareena and her passion for baking.
+                  </p>
+                  <p>
+                    What started as a personal interest soon grew into a homemade cake business. Sareena began creating cakes, exploring new flavours and sharing her baking skills with others through baking classes. Her dedication and enthusiasm gradually helped her turn a passion into something more meaningful.
+                  </p>
+                  <p>
+                    Throughout this journey, her friends Fathima and Rubeena stood by her, offering their encouragement and support. Their friendship became an important part of the journey as Sareena continued to develop her skills and grow her business.
+                  </p>
+                </div>
+              </div>
+            }
+            rightPage={
+              <div className="space-y-4 text-[#431707]">
+                <span className="text-[11px] uppercase tracking-[0.24em] font-extrabold text-[#7A4B1E]">
+                  Chapter II — 2018, Kerala
+                </span>
+                <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                  A NEW CHAPTER IN KOTTAKKAL
+                </h3>
+                <div className="space-y-3 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
+                  <p>
+                    In 2018, after returning to Kerala, Sareena brought her baking journey back home to Kottakkal.
+                  </p>
+                  <p>
+                    Starting from her own kitchen, she continued her homemade cake business, preparing cakes for customers and building connections through every order. With patience, dedication and a commitment to quality, what began as a small home-based venture continued to grow.
+                  </p>
+                  <p>
+                    Every cake carried the care of homemade preparation and the experience she had gained over the years.
+                  </p>
+                </div>
+              </div>
+            }
+          />
+
+          {/* Open Book Spread 2: 2026 Dedicated Space, Beliefs & Continuation */}
+          <StoryBookSpread
+            leftPage={
+              <div className="space-y-4 text-[#431707]">
+                <span className="text-[11px] uppercase tracking-[0.24em] font-extrabold text-[#7A4B1E]">
+                  Chapter III — 2026, SERIS.HUB
+                </span>
+                <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                  FROM A HOME KITCHEN TO A PLACE OF OUR OWN
+                </h3>
+                <div className="space-y-3 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
+                  <p>Years passed, experiences grew, and a new dream began to take shape.</p>
+                  <p>
+                    In 2026, Sareena, Fathima and Rubeena came together with a vision to take this journey one step further — transforming the homemade cake and dessert business into a dedicated space in Kottakkal.
+                  </p>
+                  <p className="font-bold text-[#310E05]">
+                    And that is how SERIS.HUB came to life.
+                  </p>
+                  <p>
+                    It is a new chapter built upon years of experience, the strength of friendship and the desire to bring homemade cakes and desserts closer to people.
+                  </p>
+                  <p>
+                    While the business is growing into a new space, the heart of what we do remains connected to our beginnings: creating quality cakes and desserts with the care and attention of homemade preparation.
+                  </p>
+                </div>
+              </div>
+            }
+            rightPage={
+              <div className="space-y-5 text-[#431707]">
+                <div>
+                  <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                    WHAT WE BELIEVE IN
+                  </h3>
+                  <div className="mt-3 space-y-2.5 text-sm text-[#431707]/90 leading-relaxed">
+                    <p>
+                      At SERIS.HUB, we believe that good food should bring happiness without making people spend more than they need to.
+                    </p>
+                    <p className="font-bold text-[#310E05]">
+                      Our philosophy is simple: homemade quality, great taste and value for money.
+                    </p>
+                    <p>
+                      From cakes and brownies to a variety of desserts, we focus on quality ingredients, careful preparation and flavours worth coming back for.
+                    </p>
+                    <p>
+                      We want every customer to find something special, whether it is a dessert for an everyday craving, a cake for a celebration or something to share with the people they love.
+                    </p>
+                    <p>
+                      For us, it is not just about making and selling desserts. It is about creating experiences, building trust and becoming a part of people&apos;s little moments of happiness.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#9B6E32]/30">
+                  <h4 className="font-heading-rounded font-extrabold text-xl uppercase leading-tight">
+                    THE STORY CONTINUES…
+                  </h4>
+                  <div className="mt-2.5 space-y-2 text-sm text-[#431707]/90 leading-relaxed">
+                    <p>
+                      From Jeddah in 2014, to a home-based cake business in Kottakkal in 2018, and now to a new beginning in 2026, every chapter has brought us closer to where we are today.
+                    </p>
+                    <p>
+                      What began with Sareena&apos;s passion for baking, supported by friendship, has grown into something bigger. We are proud of our beginnings, grateful for the journey and excited to welcome everyone into the next chapter.
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-[#9B6E32]/25 flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-heading-rounded font-extrabold text-lg tracking-wider">
+                      SERIS.HUB
+                    </span>
+                    <span className="font-handwritten text-xl text-[#6A331C]">
+                      Homemade goodness. Made to be shared.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            }
+          />
+        </div>
+
+        {/* Horizontal Story Timeline (2014 -> 2018 -> 2026 -> 2026 8It Cafe) */}
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#431707]/10 shadow-sm px-6 sm:px-10 lg:px-14 py-6 sm:py-10">
           <div className="divide-y divide-[#431707]/10">
             {STORY_CHAPTERS.map((ch, idx) => (
