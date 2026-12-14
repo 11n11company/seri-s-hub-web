@@ -1,5 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const STORY_CHAPTERS = [
   {
@@ -47,7 +48,113 @@ const PHILOSOPHY = [
   },
 ];
 
+const BOOK_SPREADS = [
+  {
+    id: 'spread-1',
+    pagesLabel: 'Pages 1 – 2',
+    left: {
+      eyebrow: 'Chapter I • 2014, Jeddah',
+      heading: 'OUR STORY',
+      subtitle: 'A journey of passion, friendship and homemade goodness.',
+      paragraphs: [
+        'Every brand has a story. Some begin with a business plan, while others grow from a passion that slowly becomes a dream.',
+        'The story of SERIS.HUB began in 2014, in Jeddah, Saudi Arabia, with Sareena and her passion for baking.',
+        'What started as a personal interest soon grew into a homemade cake business. Sareena began creating cakes, exploring new flavours and sharing her baking skills with others through baking classes. Her dedication and enthusiasm gradually helped her turn a passion into something more meaningful.',
+        'Throughout this journey, her friends Fathima and Rubeena stood by her, offering their encouragement and support. Their friendship became an important part of the journey as Sareena continued to develop her skills and grow her business.',
+      ],
+    },
+    right: {
+      eyebrow: 'Chapter II • 2018, Kerala',
+      heading: 'A NEW CHAPTER IN KOTTAKKAL',
+      paragraphs: [
+        'In 2018, after returning to Kerala, Sareena brought her baking journey back home to Kottakkal.',
+        'Starting from her own kitchen, she continued her homemade cake business, preparing cakes for customers and building connections through every order. With patience, dedication and a commitment to quality, what began as a small home-based venture continued to grow.',
+        'Every cake carried the care of homemade preparation and the experience she had gained over the years.',
+      ],
+    },
+  },
+  {
+    id: 'spread-2',
+    pagesLabel: 'Pages 3 – 4',
+    left: {
+      eyebrow: 'Chapter III • 2026, SERIS.HUB',
+      heading: 'FROM A HOME KITCHEN TO A PLACE OF OUR OWN',
+      paragraphs: [
+        'Years passed, experiences grew, and a new dream began to take shape.',
+        'In 2026, Sareena, Fathima and Rubeena came together with a vision to take this journey one step further — transforming the homemade cake and dessert business into a dedicated space in Kottakkal.',
+        'And that is how SERIS.HUB came to life.',
+        'It is a new chapter built upon years of experience, the strength of friendship and the desire to bring homemade cakes and desserts closer to people.',
+        'While the business is growing into a new space, the heart of what we do remains connected to our beginnings: creating quality cakes and desserts with the care and attention of homemade preparation.',
+      ],
+    },
+    right: {
+      eyebrow: 'Chapter IV • Our Promise',
+      heading: 'WHAT WE BELIEVE IN',
+      paragraphs: [
+        'At SERIS.HUB, we believe that good food should bring happiness without making people spend more than they need to.',
+        'Our philosophy is simple: homemade quality, great taste and value for money.',
+        'From cakes and brownies to a variety of desserts, we focus on quality ingredients, careful preparation and flavours worth coming back for.',
+        'We want every customer to find something special, whether it is a dessert for an everyday craving, a cake for a celebration or something to share with the people they love.',
+        "For us, it is not just about making and selling desserts. It is about creating experiences, building trust and becoming a part of people's little moments of happiness.",
+      ],
+    },
+  },
+  {
+    id: 'spread-3',
+    pagesLabel: 'Pages 5 – 6',
+    left: {
+      eyebrow: 'Chapter V • Looking Ahead',
+      heading: 'THE STORY CONTINUES…',
+      paragraphs: [
+        'From Jeddah in 2014, to a home-based cake business in Kottakkal in 2018, and now to a new beginning in 2026, every chapter has brought us closer to where we are today.',
+        "What began with Sareena's passion for baking, supported by friendship, has grown into something bigger.",
+        'We are proud of our beginnings, grateful for the journey and excited to welcome everyone into the next chapter.',
+      ],
+    },
+    right: {
+      isClosingSeal: true,
+    },
+  },
+];
+
+function CornerFlourish({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 80 80"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none w-14 h-14 text-[#9B6E32]/30 ${className}`}
+    >
+      <path
+        d="M8 72 C12 44, 24 22, 68 10 M16 58 C28 54, 34 42, 30 30 M32 40 C46 42, 56 32, 60 20"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle cx="68" cy="10" r="3" fill="currentColor" />
+      <circle cx="30" cy="30" r="2.5" fill="currentColor" />
+      <circle cx="60" cy="20" r="2.5" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function AboutSection() {
+  const [spreadIdx, setSpreadIdx] = useState(0);
+  const current = BOOK_SPREADS[spreadIdx];
+
+  const prevSpread = () => {
+    setSpreadIdx((i) => (i - 1 + BOOK_SPREADS.length) % BOOK_SPREADS.length);
+  };
+
+  const nextSpread = () => {
+    setSpreadIdx((i) => (i + 1) % BOOK_SPREADS.length);
+  };
+
+  const handleDragEnd = (_, info) => {
+    if (info.offset.x < -50) nextSpread();
+    else if (info.offset.x > 50) prevSpread();
+  };
+
   return (
     <section
       id="about"
@@ -107,7 +214,141 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Horizontal Story Timeline (2014 -> 2018 -> 2026 -> 2026 8IT Cafe) */}
+        {/* Single Interactive Swipeable Storybook */}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-1">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#431707]/70">
+              {current.pagesLabel} • Swipe or click arrows to turn pages
+            </span>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prevSpread}
+                aria-label="Previous story pages"
+                className="w-10 h-10 rounded-full bg-white border border-[#431707]/15 text-[#431707] flex items-center justify-center hover:bg-[#FFD21C] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSpread}
+                aria-label="Next story pages"
+                className="w-10 h-10 rounded-full bg-[#FFD21C] text-[#310E05] flex items-center justify-center hover:bg-[#431707] hover:text-white transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="relative rounded-[20px] p-1.5 sm:p-2 bg-[#C8A169]/35 shadow-[0_14px_34px_rgba(67,23,7,0.12)] border border-[#9B6E32]/25 overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                onDragEnd={handleDragEnd}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.25 }}
+                className="grid grid-cols-1 lg:grid-cols-2 rounded-[16px] overflow-hidden border border-[#9B6E32]/35 bg-[#F6E6C6] cursor-grab active:cursor-grabbing select-none"
+              >
+                {/* Left Page */}
+                <div
+                  className="relative p-7 sm:p-10 lg:p-12 min-h-[380px] sm:min-h-[430px] border-b lg:border-b-0 lg:border-r border-[#9B6E32]/30 flex flex-col justify-between"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, #EBD3A4 0%, #F7EAD0 14%, #F8EED8 86%, #E5C893 100%)',
+                  }}
+                >
+                  <CornerFlourish className="absolute top-3 left-3" />
+                  <CornerFlourish className="absolute bottom-3 left-3 -scale-y-100" />
+                  <div className="relative z-10 space-y-3.5 text-[#431707]">
+                    <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
+                      {current.left.eyebrow}
+                    </span>
+                    <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                      {current.left.heading}
+                    </h3>
+                    {current.left.subtitle && (
+                      <p className="font-handwritten text-2xl text-[#6A331C] leading-snug">
+                        {current.left.subtitle}
+                      </p>
+                    )}
+                    <div className="space-y-2.5 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
+                      {current.left.paragraphs.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Page */}
+                <div
+                  className="relative p-7 sm:p-10 lg:p-12 min-h-[380px] sm:min-h-[430px] flex flex-col justify-center"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, #E5C893 0%, #F8EED8 14%, #F7EAD0 86%, #EBD3A4 100%)',
+                  }}
+                >
+                  <CornerFlourish className="absolute top-3 right-3 -scale-x-100" />
+                  <CornerFlourish className="absolute bottom-3 right-3 -scale-x-100 -scale-y-100" />
+
+                  {current.right.isClosingSeal ? (
+                    <div className="relative z-10 flex flex-col items-center text-center py-6">
+                      <div className="w-28 h-28 bg-white rounded-full p-1.5 flex items-center justify-center overflow-hidden border-2 border-[#9B6E32]/40 shadow-sm">
+                        <img
+                          src="/images/seris-logo.png"
+                          alt="Seri's Hub Seal"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <h3 className="mt-5 font-heading-rounded font-extrabold text-3xl text-[#431707] tracking-wide">
+                        SERIS.HUB
+                      </h3>
+                      <p className="mt-2 font-handwritten text-2xl sm:text-3xl text-[#6A331C]">
+                        Homemade goodness. Made to be shared.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="relative z-10 space-y-3.5 text-[#431707]">
+                      <span className="text-[11px] uppercase tracking-[0.22em] font-extrabold text-[#7A4B1E] block">
+                        {current.right.eyebrow}
+                      </span>
+                      <h3 className="font-heading-rounded font-extrabold text-2xl sm:text-3xl uppercase leading-tight">
+                        {current.right.heading}
+                      </h3>
+                      <div className="space-y-2.5 text-sm sm:text-[15px] text-[#431707]/90 leading-relaxed pt-1">
+                        {current.right.paragraphs.map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Page Dots */}
+          <div className="flex items-center justify-center gap-2 pt-1">
+            {BOOK_SPREADS.map((sp, i) => (
+              <button
+                key={sp.id}
+                type="button"
+                onClick={() => setSpreadIdx(i)}
+                aria-label={`Go to ${sp.pagesLabel}`}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  i === spreadIdx ? 'w-8 bg-[#431707]' : 'w-2.5 bg-[#431707]/25 hover:bg-[#431707]/50'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Horizontal Story Timeline (2014 -> 2018 -> 2026 -> 2026 8It Cafe) */}
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-[#431707]/10 shadow-sm px-6 sm:px-10 lg:px-14 py-6 sm:py-10">
           <div className="divide-y divide-[#431707]/10">
             {STORY_CHAPTERS.map((ch, idx) => (
