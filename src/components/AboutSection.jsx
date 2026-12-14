@@ -5,20 +5,20 @@ const SHOP_PHOTOS = [
   {
     id: 'shop-1',
     label: 'The Dessert Counter',
-    image: '/images/pastry-assortment.webp',
+    image: '/images/shop-counter.webp',
     alt: "Seri's Hub Dessert Counter",
   },
   {
     id: 'shop-2',
-    label: 'Fresh From Our Oven',
-    image: '/images/brownie-stack.webp',
-    alt: "Seri's Hub Baking Kitchen",
+    label: 'Cozy Cafe Seating',
+    image: '/images/shop-seating.webp',
+    alt: "Seri's Hub Cozy Cafe Seating",
   },
   {
     id: 'shop-3',
-    label: 'Celebration Cakes',
-    image: '/images/celebration-cake.webp',
-    alt: "Seri's Hub Celebration Cake Display",
+    label: "Seri's Hub Storefront",
+    image: '/images/shop-exterior.webp',
+    alt: "Seri's Hub Storefront",
   },
 ];
 
